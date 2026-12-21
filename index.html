@@ -8,252 +8,216 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--pink:#f8e7ed;--rose:#b76e79;--deep:#713d4a;--ink:#25232a;--cream:#fffaf9}
-body{font-family:Arial,sans-serif;background:#f5f5f7;color:var(--ink)}
-button,input{font:inherit}
+body{font-family:Arial,sans-serif;background:#f5f5f7;color:var(--ink);padding-bottom:75px}
 header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0001}
-.top{display:flex;align-items:center;justify-content:space-between;padding:15px 5%;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:15px 5%;gap:10px}
 .logo{font-family:Georgia,serif;font-size:27px;letter-spacing:3px;color:var(--deep);font-weight:bold}
 .actions{display:flex;gap:9px}
 .btn{border:0;padding:10px 13px;border-radius:22px;background:var(--pink);color:var(--deep);font-weight:bold}
 .search{padding:0 5% 13px}
-.search input{width:100%;padding:13px 17px;border:1px solid #ddd;border-radius:25px;outline:none;background:#fafafa}
+.search input{width:100%;padding:13px 17px;border:1px solid #ddd;border-radius:25px;outline:none;background:#fafafa;font-size:15px}
 nav{display:flex;overflow:auto;gap:22px;padding:12px 5%;background:white;white-space:nowrap}
-nav a{color:#555;text-decoration:none;font-size:14px}
-.hero{margin:15px 4%;padding:35px 22px;border-radius:18px;background:linear-gradient(120deg,#f8e7ed,#ead0d2,#f8e7ed);text-align:center}
-.hero small{letter-spacing:3px;color:var(--deep)}
-.hero h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,48px);color:var(--deep);margin:13px 0}
-.hero p{line-height:1.6;color:#62515a}
-.primary{display:inline-block;background:var(--deep);color:white;padding:13px 24px;border:0;border-radius:25px;margin-top:18px;text-decoration:none;font-weight:bold}
-.section{padding:25px 4%}
-.heading{text-align:center;margin-bottom:22px}
-.heading h2{font-family:Georgia,serif;color:var(--deep);font-size:27px}
-.heading p{color:#888;font-size:13px;margin-top:7px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:white;border-radius:13px;text-align:center;padding:18px 5px;font-size:13px;font-weight:bold;color:var(--deep);cursor:pointer}
-.cat span{display:block;font-size:26px;margin-bottom:8px}
-.filters{display:flex;gap:9px;overflow:auto;padding-bottom:15px}
-.filter{border:1px solid #ddd;background:white;padding:9px 16px;border-radius:20px;white-space:nowrap}
-.filter.active{background:var(--deep);color:white}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{background:white;border-radius:13px;overflow:hidden;position:relative;box-shadow:0 2px 10px #0000000a}
-.photo{width:100%;height:190px;object-fit:cover;background:#f5eeee}
-.info{padding:11px}
-.info h3{font-size:14px;line-height:1.4;min-height:38px}
-.price{font-weight:bold;color:var(--deep);margin-top:8px}
+nav button{border:0;background:none;color:#555;font-size:14px}
+nav button.active{color:var(--deep);font-weight:bold}
+.hero{margin:15px;border-radius:18px;padding:27px 22px;background:linear-gradient(120deg,#713d4a,#c58b97);color:white;min-height:170px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero h1{font-family:Georgia,serif;font-size:27px;margin-bottom:9px}
+.hero p{font-size:13px;margin-bottom:15px}
+.hero button{border:0;background:white;color:var(--deep);padding:10px 17px;border-radius:20px;font-weight:bold}
+.hero .art{font-size:65px}
+.section{padding:12px 15px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.heading h2{font-size:19px}
+.heading span{font-size:12px;color:var(--rose)}
+.categories{display:flex;gap:13px;overflow:auto;padding-bottom:8px}
+.cat{min-width:75px;text-align:center;background:white;border-radius:14px;padding:12px 5px;border:1px solid #eee}
+.cat div{font-size:27px;margin-bottom:5px}
+.cat small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 2px 8px #00000009}
+.card img{width:100%;height:155px;object-fit:cover;background:#f2eeee}
+.info{padding:10px}
+.info h3{font-size:14px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-weight:bold;color:var(--deep);font-size:16px}
 .old{font-size:11px;color:#999;text-decoration:line-through;margin-left:5px}
-.rating{font-size:11px;color:#b08030;margin-top:6px}
-.add{width:100%;padding:10px;border:0;border-radius:7px;background:var(--deep);color:white;margin-top:10px;font-weight:bold}
-.heart{position:absolute;right:9px;top:9px;border:0;background:white;border-radius:50%;width:33px;height:33px;font-size:19px}
-.offer{background:#713d4a;color:white;text-align:center;padding:25px;margin:10px 4%;border-radius:15px}
-footer{background:#25232a;color:white;padding:30px 6%;margin-top:30px;line-height:2}
-footer h2{font-family:Georgia,serif;color:#f3cbd5;letter-spacing:3px}
-footer p{font-size:13px;color:#ccc}
-.overlay{position:fixed;inset:0;background:#0008;z-index:30;display:none}
-.panel{position:absolute;right:0;top:0;height:100%;width:min(390px,90%);background:white;padding:20px;overflow:auto}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.close{border:0;background:#f3e5e9;padding:9px 13px;border-radius:20px}
-.cart-item{display:flex;gap:12px;border-bottom:1px solid #eee;padding:13px 0}
-.cart-item img{width:65px;height:75px;object-fit:cover;border-radius:8px}
-.cart-item p{font-size:13px;margin-bottom:7px}
-.qty button{padding:3px 10px;border:1px solid #ddd;background:white}
-.total{padding:20px 0;font-weight:bold;font-size:18px}
-.detail-img{width:100%;height:240px;object-fit:cover;border-radius:12px}
-.empty{text-align:center;padding:35px;color:#888;grid-column:1/-1}
-@media(min-width:700px){
-.products{grid-template-columns:repeat(4,minmax(0,1fr))}
-.photo{height:240px}
-.hero{padding:65px}
-}
+.off{font-size:11px;color:#18864a;margin-top:4px}
+.card-actions{display:flex;gap:6px;margin-top:9px}
+.card-actions button{flex:1;padding:9px 4px;border:0;border-radius:8px;background:var(--pink);color:var(--deep);font-weight:bold;font-size:11px}
+.heart{position:absolute;right:9px;top:9px;border:0;border-radius:50%;background:white;padding:7px;font-size:17px}
+.tag{position:absolute;left:8px;top:9px;background:#713d4a;color:white;padding:5px 7px;border-radius:5px;font-size:10px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0001;z-index:20}
+.bottom button{border:0;background:none;color:#777;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom b{font-size:21px}
+.bottom button.active{color:var(--deep);font-weight:bold}
+#detail{display:none;position:fixed;inset:0;background:white;z-index:30;overflow:auto;padding:18px}
+#detail img{width:100%;height:290px;object-fit:cover;border-radius:15px;margin:15px 0}
+#detail h2{margin:12px 0}
+#detail p{color:#666;line-height:1.6;margin:10px 0}
+.close{border:0;background:var(--pink);padding:10px 15px;border-radius:20px}
+.detailbtn{width:100%;padding:14px;margin-top:12px;border:0;border-radius:25px;background:var(--deep);color:white;font-weight:bold}
+.empty{text-align:center;padding:45px 15px;color:#777;grid-column:1/-1}
 </style>
 </head>
 <body>
 <header>
-<div class="top">
-<div class="logo">VÉLORA</div>
-<div class="actions">
-<button class="btn" onclick="showWishlist()">♡ <span id="wishCount">0</span></button>
-<button class="btn" onclick="showCart()">🛍️ <span id="cartCount">0</span></button>
-</div>
-</div>
-<div class="search">
-<input id="search" placeholder="🔍 Search products, brands and more..." oninput="renderProducts()">
-</div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#shop">Shop</a>
-<a href="#offers">Offers</a>
-<a href="#about">About Us</a>
-</nav>
+ <div class="top">
+  <div class="logo">VÉLORA</div>
+  <div class="actions">
+   <button class="btn" onclick="showPage('wishlist')">♡ <span id="wishCount">0</span></button>
+   <button class="btn" onclick="showPage('cart')">🛒 <span id="cartCount">0</span></button>
+  </div>
+ </div>
+ <div class="search">
+  <input id="search" placeholder="Search products, brands and more..." oninput="render()">
+ </div>
+ <nav id="nav">
+  <button class="active" onclick="category('All',this)">All</button>
+  <button onclick="category('Fashion',this)">Fashion</button>
+  <button onclick="category('Electronics',this)">Electronics</button>
+  <button onclick="category('Beauty',this)">Beauty</button>
+  <button onclick="category('Home',this)">Home & Living</button>
+  <button onclick="category('Accessories',this)">Accessories</button>
+ </nav>
 </header>
 
-<section class="hero">
-<small>WELCOME TO VÉLORA</small>
-<h1>Elegance in Every Choice.</h1>
-<p>Discover fashion, beauty, jewellery and lifestyle products that make every moment special.</p>
-<a href="#shop" class="primary">EXPLORE COLLECTION →</a>
-</section>
+<main id="home">
+ <section class="hero">
+  <div>
+   <h1>Style Meets Luxury</h1>
+   <p>Discover something beautiful every day.</p>
+   <button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button>
+  </div>
+  <div class="art">🛍️</div>
+ </section>
 
-<section class="section" id="categories">
-<div class="heading">
-<h2>Shop by Category</h2>
-<p>Find something special for every style</p>
-</div>
-<div class="categories">
-<div class="cat" onclick="choose('Clothing')"><span>👗</span>Clothing</div>
-<div class="cat" onclick="choose('Jewellery')"><span>💎</span>Jewellery</div>
-<div class="cat" onclick="choose('Beauty')"><span>💄</span>Beauty</div>
-<div class="cat" onclick="choose('Lifestyle')"><span>🏠</span>Lifestyle</div>
-</div>
-</section>
+ <section class="section">
+  <div class="heading"><h2>Shop by Category</h2><span>Explore all →</span></div>
+  <div class="categories">
+   <div class="cat" onclick="category('Fashion')"><div>👗</div><small>Fashion</small></div>
+   <div class="cat" onclick="category('Electronics')"><div>🎧</div><small>Electronics</small></div>
+   <div class="cat" onclick="category('Beauty')"><div>💄</div><small>Beauty</small></div>
+   <div class="cat" onclick="category('Home')"><div>🏠</div><small>Home</small></div>
+   <div class="cat" onclick="category('Accessories')"><div>⌚</div><small>Accessories</small></div>
+  </div>
+ </section>
 
-<section class="offer" id="offers">
-<h2>✨ THE VÉLORA COLLECTION ✨</h2>
-<p>Discover your next favourite product.</p>
-</section>
+ <section class="section" id="products">
+  <div class="heading"><h2 id="productHeading">Trending Products</h2><span>Handpicked for you</span></div>
+  <div class="grid" id="productGrid"></div>
+ </section>
+</main>
 
-<section class="section" id="shop">
-<div class="heading">
-<h2>Featured Products</h2>
-<p>Curated picks for your everyday lifestyle</p>
-</div>
-<div class="filters">
-<button class="filter active" onclick="choose('All',this)">All</button>
-<button class="filter" onclick="choose('Clothing',this)">Clothing</button>
-<button class="filter" onclick="choose('Jewellery',this)">Jewellery</button>
-<button class="filter" onclick="choose('Beauty',this)">Beauty</button>
-<button class="filter" onclick="choose('Lifestyle',this)">Lifestyle</button>
-</div>
-<div class="products" id="products"></div>
-</section>
+<main id="other" style="display:none" class="section">
+ <div class="heading"><h2 id="otherTitle">My Account</h2></div>
+ <div id="otherContent"></div>
+</main>
 
-<footer id="about">
-<h2>VÉLORA</h2>
-<p>Elegance in Every Choice.</p>
-<p>Your destination for fashion, beauty and lifestyle.</p>
-<p>Customer Support | About Us | Privacy Policy</p>
-<p>© 2026 VÉLORA. All rights reserved.</p>
-</footer>
+<div id="detail">
+ <button class="close" onclick="closeDetail()">← Back</button>
+ <div id="detailContent"></div>
+</div>
 
-<div class="overlay" id="overlay" onclick="if(event.target===this)closePanel()">
-<div class="panel">
-<div class="panel-head">
-<h2 id="panelTitle">Your Cart</h2>
-<button class="close" onclick="closePanel()">✕ Close</button>
-</div>
-<div id="panelContent"></div>
-</div>
+<footer>VÉLORA © 2026 · Your Style, Your Store</footer>
+
+<div class="bottom">
+ <button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+ <button onclick="showPage('wishlist',this)"><b>♡</b>Wishlist</button>
+ <button onclick="showPage('categories',this)"><b>▦</b>Explore</button>
+ <button onclick="showPage('cart',this)"><b>🛒</b>Cart</button>
+ <button onclick="showPage('account',this)"><b>♙</b>Account</button>
 </div>
 
 <script>
 const products=[
-{id:1,name:"Elegant Floral Dress",cat:"Clothing",price:899,old:1299,rating:"4.5",img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"},
-{id:2,name:"Premium Gold Necklace",cat:"Jewellery",price:599,old:899,rating:"4.7",img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"},
-{id:3,name:"Beauty Makeup Set",cat:"Beauty",price:749,old:999,rating:"4.4",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"},
-{id:4,name:"Luxury Handbag",cat:"Lifestyle",price:1199,old:1599,rating:"4.8",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
-{id:5,name:"Casual Fashion Top",cat:"Clothing",price:499,old:799,rating:"4.3",img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"},
-{id:6,name:"Diamond Style Earrings",cat:"Jewellery",price:399,old:699,rating:"4.6",img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"},
-{id:7,name:"Skincare Essentials",cat:"Beauty",price:549,old:799,rating:"4.5",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"},
-{id:8,name:"Modern Home Decor",cat:"Lifestyle",price:999,old:1499,rating:"4.7",img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"}
+{id:1,name:"Premium Women's Dress",cat:"Fashion",price:899,old:1499,off:"40% OFF",img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"},
+{id:2,name:"Wireless Headphones",cat:"Electronics",price:1299,old:1999,off:"35% OFF",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{id:3,name:"Luxury Beauty Kit",cat:"Beauty",price:599,old:999,off:"40% OFF",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"},
+{id:4,name:"Modern Home Decor",cat:"Home",price:749,old:1199,off:"37% OFF",img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600"},
+{id:5,name:"Classic Wrist Watch",cat:"Accessories",price:1599,old:2499,off:"36% OFF",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:6,name:"Stylish Sneakers",cat:"Fashion",price:1199,old:1799,off:"33% OFF",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:7,name:"Smart Camera",cat:"Electronics",price:2299,old:2999,off:"23% OFF",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
+{id:8,name:"Elegant Handbag",cat:"Accessories",price:999,old:1599,off:"37% OFF",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"}
 ];
-let cart=JSON.parse(localStorage.getItem("veloraCart")||"[]");
-let wishlist=JSON.parse(localStorage.getItem("veloraWish")||"[]");
-let category="All";
-
-function save(){
-localStorage.setItem("veloraCart",JSON.stringify(cart));
-localStorage.setItem("veloraWish",JSON.stringify(wishlist));
-updateCounts();
+let selected="All",cart=[],wishlist=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(selected==="All"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+ document.getElementById("productHeading").textContent=selected==="All"?"Trending Products":selected+" Products";
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <div class="card">
+ <span class="tag">BEST DEAL</span>
+ <button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"❤️":"♡"}</button>
+ <img src="${p.img}" alt="${p.name}" onclick="openDetail(${p.id})">
+ <div class="info">
+ <h3 onclick="openDetail(${p.id})">${p.name}</h3>
+ <div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div>
+ <div class="off">${p.off}</div>
+ <div class="card-actions">
+ <button onclick="addCart(${p.id})">Add to Cart</button>
+ <button onclick="openDetail(${p.id})">Details</button>
+ </div></div></div>`).join(""):'<div class="empty">No products found.</div>';
 }
-function updateCounts(){
-document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
-document.getElementById("wishCount").textContent=wishlist.length;
-}
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(category==="All"||p.cat===category)&&
-(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
-document.getElementById("products").innerHTML=list.length?list.map(p=>`
-<div class="card">
-<button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"❤️":"♡"}</button>
-<img class="photo" src="${p.img}" alt="${p.name}" onclick="details(${p.id})">
-<div class="info">
-<h3 onclick="details(${p.id})">${p.name}</h3>
-<div class="rating">★ ${p.rating} | ${p.cat}</div>
-<div class="price">₹${p.price}<span class="old">₹${p.old}</span></div>
-<button class="add" onclick="addCart(${p.id})">ADD TO CART</button>
-</div>
-</div>`).join(""):'<div class="empty">No products found.</div>';
-}
-function choose(cat,btn){
-category=cat;
-document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
-else document.querySelectorAll(".filter")[0].classList.remove("active");
-renderProducts();
+function category(c,el){
+ selected=c;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(el)el.classList.add("active");
+ document.getElementById("home").style.display="block";
+ document.getElementById("other").style.display="none";
+ render();
+ document.getElementById("products").scrollIntoView();
 }
 function addCart(id){
-let item=cart.find(x=>x.id===id);
-if(item)item.qty++;
-else cart.push({id,qty:1});
-save();
-alert("Product added to cart!");
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id,qty:1});
+ updateCounts();alert("Product added to cart!");
 }
 function toggleWish(id){
-wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);
-save();renderProducts();
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ updateCounts();render();
 }
-function showCart(){
-document.getElementById("panelTitle").textContent="🛍️ Your Cart";
-let total=0;
-let html=cart.map(x=>{
-let p=products.find(a=>a.id===x.id);
-if(!p)return "";
-total+=p.price*x.qty;
-return `<div class="cart-item">
-<img src="${p.img}">
-<div><p><b>${p.name}</b></p><p>₹${p.price}</p>
-<div class="qty">
-<button onclick="changeQty(${p.id},-1)">−</button>
-${x.qty}
-<button onclick="changeQty(${p.id},1)">+</button>
-</div></div></div>`;
-}).join("");
-document.getElementById("panelContent").innerHTML=html||'<p class="empty">Your cart is empty.</p>';
-if(cart.length)document.getElementById("panelContent").innerHTML+=`<div class="total">Total: ₹${total}</div><p style="color:#888;font-size:12px">Demo cart only. Online payment is not connected.</p>`;
-openPanel();
+function updateCounts(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("wishCount").textContent=wishlist.length;
 }
-function changeQty(id,n){
-let item=cart.find(x=>x.id===id);
-if(item)item.qty+=n;
-cart=cart.filter(x=>x.qty>0);
-save();showCart();
+function openDetail(id){
+ let p=products.find(x=>x.id===id);
+ document.getElementById("detailContent").innerHTML=`
+ <img src="${p.img}">
+ <h2>${p.name}</h2><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div>
+ <p>${p.off} · Premium quality product.</p>
+ <p>Category: ${p.cat}</p>
+ <p>Discover quality, style and value with VÉLORA. Product details and seller information will be available here.</p>
+ <button class="detailbtn" onclick="addCart(${id})">ADD TO CART</button>
+ <button class="detailbtn" onclick="toggleWish(${id})">♡ ADD TO WISHLIST</button>`;
+ document.getElementById("detail").style.display="block";
 }
-function showWishlist(){
-document.getElementById("panelTitle").textContent="♡ Your Wishlist";
-document.getElementById("panelContent").innerHTML=wishlist.map(id=>{
-let p=products.find(x=>x.id===id);
-return p?`<div class="cart-item"><img src="${p.img}"><div><p><b>${p.name}</b></p><p>₹${p.price}</p><button class="close" onclick="addCart(${p.id})">Add to Cart</button></div></div>`:"";
-}).join("")||'<p class="empty">Your wishlist is empty.</p>';
-openPanel();
+function closeDetail(){document.getElementById("detail").style.display="none"}
+function showPage(page,el){
+ document.getElementById("home").style.display=page==="home"?"block":"none";
+ document.getElementById("other").style.display=page==="home"?"none":"block";
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ if(el)el.classList.add("active");
+ let title="",content="";
+ if(page==="cart"){
+ title="My Shopping Cart";
+ content=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="card" style="display:flex;margin-bottom:12px;padding:10px;gap:12px"><img src="${p.img}" style="width:90px;height:90px;border-radius:10px"><div><b>${p.name}</b><p>${money(p.price)} × ${x.qty}</p><button class="btn" onclick="removeCart(${p.id})">Remove</button></div></div>`}).join("")+`<h3>Total: ${money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}</h3><p style="margin-top:12px;color:#888">Checkout and payment will be added in a future version.</p>`:'<div class="empty">🛒<h3>Your cart is empty</h3><p>Start shopping now!</p></div>';
+ }else if(page==="wishlist"){
+ title="My Wishlist";
+ let items=products.filter(p=>wishlist.includes(p.id));
+ content=items.length?items.map(p=>`<div class="card" style="display:flex;margin-bottom:12px;padding:10px;gap:12px"><img src="${p.img}" style="width:90px;height:90px;border-radius:10px"><div><b>${p.name}</b><p>${money(p.price)}</p><button class="btn" onclick="addCart(${p.id})">Add to Cart</button></div></div>`).join(""):'<div class="empty">♡<h3>Your wishlist is empty</h3></div>';
+ }else if(page==="categories"){
+ title="Explore Categories";
+ content='<div class="categories" style="flex-wrap:wrap">'+["Fashion","Electronics","Beauty","Home","Accessories"].map(c=>`<button class="btn" onclick="category('${c}')">${c}</button>`).join("")+'</div>';
+ }else{
+ title="My Account";
+ content='<div class="empty">♙<h3>Welcome to VÉLORA</h3><p>Your account, orders and addresses will appear here.</p><p style="margin-top:12px">Login and registration will be added in a future version.</p></div>';
+ }
+ document.getElementById("otherTitle").textContent=title;
+ document.getElementById("otherContent").innerHTML=content;
 }
-function details(id){
-let p=products.find(x=>x.id===id);
-document.getElementById("panelTitle").textContent="Product Details";
-document.getElementById("panelContent").innerHTML=`
-<img class="detail-img" src="${p.img}">
-<h2 style="margin-top:15px">${p.name}</h2>
-<p style="color:#b08030;margin:10px 0">★ ${p.rating} Customer Rating</p>
-<h2 style="color:#713d4a">₹${p.price}</h2>
-<p style="margin:12px 0;color:#777">Category: ${p.cat}</p>
-<p>Discover style and elegance with VÉLORA.</p>
-<button class="add" onclick="addCart(${p.id})">ADD TO CART</button>`;
-openPanel();
-}
-function openPanel(){document.getElementById("overlay").style.display="block"}
-function closePanel(){document.getElementById("overlay").style.display="none"}
-updateCounts();
-renderProducts();
+function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCounts();showPage("cart")}
+render();
 </script>
 </body>
 </html>
