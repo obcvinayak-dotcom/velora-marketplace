@@ -221,13 +221,11 @@ function showPage(page,el){
  content='<div class="categories" style="flex-wrap:wrap">'+["Fashion","Electronics","Beauty","Home","Accessories"].map(c=>`<button class="btn" onclick="category('${c}')">${c}</button>`).join("")+'</div>';
  }else{
  title="My Account";
- content='<div class="empty">♙<h3>Welcome to VÉLORA</h3><p>Your account, orders and addresses will appear here.</p><p style="margin-top:12px">Login and registration will be added in a future version.</p></div>';
+ content='<div class="empty">♙<h3>Welcome to VÉLORA</h3><p>Your account, orders and addresses will  here.</p><p style="margin-top:12px">Login and registration will be added in a future version.</p></div>';
  }
  document.getElementById("otherTitle").textContent=title;
  document.getElementById("otherContent").innerHTML=content;
 }
 function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCounts();showPage("cart")}
 render();
-</script>
-</body>
-</html>
+</scri
