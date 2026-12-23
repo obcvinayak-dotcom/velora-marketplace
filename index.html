@@ -1,91 +1,319 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8d4df">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7dce5">
 <title>VÉLORA | Women's Marketplace</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff8fa;color:#30202a;font-family:Arial,sans-serif;padding-bottom:92px}button,input{font:inherit}button{cursor:pointer;border:0}
-header{background:#f8d4df;padding:10px 15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #b76e7925}.top{display:flex;align-items:center;justify-content:space-between}.logo{font:bold 32px Georgia;color:#92234e;letter-spacing:2px;text-align:center}.logo small{display:block;font:12px Arial;letter-spacing:1px}.icon{background:none;font-size:27px;padding:5px}.search{display:flex;gap:8px;background:white;border:1px solid #e7aaba;border-radius:30px;padding:12px;margin-top:12px}.search input{border:0;outline:0;width:100%;font-size:16px}
-.categories{display:flex;overflow-x:auto;gap:14px;padding:13px 10px;background:#fff0f4;scrollbar-width:thin}.cat{min-width:82px;text-align:center;font-size:13px;font-weight:bold;cursor:pointer}.cat img{width:68px;height:68px;object-fit:cover;border-radius:50%;border:2px solid #edb5c5}
-.hero{background:linear-gradient(110deg,#ffdce6,#f3a9bd);min-height:260px;display:flex;align-items:center;overflow:hidden;padding:18px 15px}.heroText{width:57%;z-index:1}.hero h1{font:bold 40px Georgia;color:#8c1746;margin:8px 0}.hero p{font-weight:bold}.hero img{width:43%;height:235px;object-fit:cover;border-radius:100px 100px 12px 12px}.shop{background:#c91659;color:white;border-radius:25px;padding:12px 23px;font-weight:bold}
-.section{padding:12px 15px}.grid,.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:92px;border-radius:15px;background:linear-gradient(120deg,#ffe3eb,#f5bfd0);display:flex;align-items:center;overflow:hidden;box-shadow:0 2px 6px #0001;cursor:pointer}.tile div{padding:10px;min-width:55%}.tile img{width:45%;height:100%;min-height:92px;object-fit:cover}.offer{margin:10px 18px;background:#b91555;color:white;padding:18px;border-radius:15px;text-align:center;font-weight:bold;line-height:1.5}.heading{text-align:center;font-size:24px;color:#762344}
-.product{background:white;border:1px solid #efc4d1;border-radius:14px;overflow:hidden;position:relative;cursor:pointer}.product img{width:100%;height:170px;object-fit:cover}.info{padding:9px}.info b{font-size:14px}.price{font-weight:bold;margin-top:7px}.old{text-decoration:line-through;color:#888;font-size:12px;font-weight:normal}.heart{position:absolute;right:8px;top:8px;background:white;border-radius:50%;padding:5px;font-size:19px}.discount{position:absolute;left:7px;top:7px;background:#d41459;color:white;padding:5px;border-radius:10px;font-size:11px}.add{background:#c91659;color:white;border-radius:20px;padding:9px;width:100%;margin-top:8px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #edc3d0;display:flex;justify-content:space-around;align-items:center;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -2px 12px #00000010}.bottom button{background:none;font-size:12px;font-weight:bold;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 0;min-width:0;color:#30202a}.bottom span{font-size:29px;line-height:1.15;display:block}.bottom button:active{color:#c91659}
-#panel{display:none;position:fixed;inset:0;background:#fff8fa;z-index:20;overflow:auto;padding:12px 14px 100px}.panelTop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:#fff8fa;padding:8px 0;z-index:3}.close{background:#f5d4df;border-radius:20px;padding:9px 15px;color:#92234e;font-weight:bold}.detailImages,.detailCard{background:white;border:1px solid #efc4d1;border-radius:14px;margin-top:12px;overflow:hidden}.detailMain{width:100%;height:340px;object-fit:contain;background:#fff7fa}.thumbRow{display:flex;gap:8px;padding:8px;overflow:auto}.thumb{width:60px;height:60px;object-fit:cover;border:2px solid transparent;border-radius:8px}.thumb.selected{border-color:#c91659}.detailCard{padding:14px}.detailTitle{font-size:21px;margin:3px 0 8px}.detailPrice{font-size:26px;font-weight:bold}.detailOld{text-decoration:line-through;color:#888;margin-left:8px}.saveText{color:#16834a;font-weight:bold;margin-left:7px}.rating{background:#16834a;color:white;border-radius:5px;padding:4px 7px;font-size:12px}.muted{color:#766b70;font-size:13px;line-height:1.5}.specs{width:100%;border-collapse:collapse;font-size:14px}.specs td{padding:9px 4px;border-bottom:1px solid #f2e2e8}.specs td:first-child{color:#776770;width:38%}.detailActions{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0001;z-index:25}.detailActions button{flex:1;padding:14px;border-radius:25px;font-weight:bold}.light{background:white;border:1px solid #d8b9c4}.pink{background:#c91659;color:white}.empty{text-align:center;padding:30px}.panelList{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panelList button{padding:14px;text-align:left;background:white;border:1px solid #e6c4cf;border-radius:13px;color:#92234e;font-weight:bold}
-.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ddc5ce;background:#fff;border-radius:22px;padding:10px 15px}.pill.selected{background:#c91659;color:#fff;border-color:#c91659}
-@media(min-width:650px){body{max-width:520px;margin:auto}.bottom,.detailActions{max-width:520px;left:50%;transform:translateX(-50%)}}
-</style></head><body>
-<header><div class="top"><button class="icon" onclick="page('Categories')">☰</button><div class="logo">VÉLORA<small>— SHOP YOUR STYLE —</small></div><div><button class="icon" onclick="page('Wishlist')">♡</button><button class="icon" onclick="page('Cart')">🛒<sup id="count">0</sup></button></div></div><div class="search">⌕ <input id="search" placeholder="Search products or categories..." oninput="renderProducts()"></div></header>
-<div class="categories" id="cats"></div>
-<section class="hero"><div class="heroText">Welcome to<h1>VÉLORA</h1><p>Fashion • Beauty • Lifestyle</p><button class="shop" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">Shop Now →</button><h2 style="color:#8d1646">UP TO 70% OFF</h2></div><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600" alt="Traditional fashion"></section>
-<div class="offer">🎁 SPECIAL SHOPPING OFFERS<br>Free Delivery Offers • New Collections</div>
-<section class="section"><h2 class="heading">Shop By Category</h2><div class="grid" id="tiles"></div><button class="shop" style="width:100%;margin-top:12px" onclick="page('Categories')">Explore All 140 Categories</button></section>
-<section class="section" id="trending"><h2 class="heading">✨ Trending Products ✨</h2><div class="products" id="products"></div></section>
-<div id="panel"><div class="panelTop"><b id="panelHeading">VÉLORA</b><button class="close" onclick="hide()">✕ Close</button></div><div id="panelContent"></div></div>
+:root{--pink:#f8dce6;--pink2:#fff3f7;--rose:#c2185b;--deep:#812747;--gold:#b88955;--ink:#30232a;--muted:#766a70;--line:#ead1da;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffafd;color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:92px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--pink);box-shadow:0 2px 12px #6d24301c}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px}
+.logo{font: bold 34px Georgia,serif;letter-spacing:2px;color:var(--deep);text-align:center}.logo small{display:block;font:12px Arial;letter-spacing:2px;margin-top:2px}
+.iconbtn{border:0;background:#ffffffc9;border-radius:12px;padding:10px 13px;color:var(--deep);font-size:22px;min-width:44px}
+.searchwrap{padding:0 16px 14px}.search{width:100%;border:1px solid var(--line);border-radius:30px;background:white;padding:16px 20px;font-size:16px;outline:none}
+.chips{display:flex;gap:10px;overflow:auto;padding:10px 14px;background:#fff7fa;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:white;border-radius:24px;padding:9px 14px;color:var(--deep);font-weight:700}
+.hero{margin:14px;border-radius:22px;background:linear-gradient(115deg,#f8cbd9,#f7e1e8 60%,#e9c3cf);padding:22px;display:grid;grid-template-columns:1fr 42%;gap:10px;align-items:center;min-height:220px;overflow:hidden}
+.hero h1{font: bold 34px Georgia,serif;color:var(--deep);margin:0 0 8px}.hero p{font-size:16px;line-height:1.5;margin:0 0 16px}.hero img{width:100%;height:190px;object-fit:cover;border-radius:90px 90px 18px 18px}
+.primary{background:var(--rose);color:white;border:0;border-radius:28px;padding:13px 22px;font-weight:700}
+.offer{margin:14px;padding:20px;border-radius:18px;background:linear-gradient(110deg,#9f2858,#c2185b);color:white;text-align:center;font-weight:bold;font-size:17px;line-height:1.6}
+.section{padding:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section h2{font: bold 25px Georgia,serif;color:var(--deep);margin:0}.muted{color:var(--muted);font-size:13px}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;box-shadow:0 2px 8px #70243b0a;min-width:0}
+.catcard img{width:100%;height:132px;object-fit:cover;display:block;background:var(--pink2)}
+.catmeta{padding:10px 11px}.catmeta strong{display:block;color:var(--deep);font-size:15px;line-height:1.25;min-height:36px}.catmeta button{margin-top:7px;width:100%;padding:9px;border:0;border-radius:9px;background:var(--pink);color:var(--deep);font-weight:700}
+.productgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{position:relative;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white;box-shadow:0 2px 9px #5a26300c}
+.product>img{width:100%;height:190px;object-fit:cover;display:block;background:var(--pink2);cursor:pointer}
+.heart{position:absolute;right:8px;top:8px;border:0;background:#ffffffed;border-radius:50%;width:36px;height:36px;font-size:19px}
+.pinfo{padding:10px}.pinfo h3{font-size:14px;line-height:1.35;margin:0 0 7px;min-height:36px}.price{font-weight:800;color:var(--deep);font-size:17px}.old{color:#999;text-decoration:line-through;font-size:12px;margin-left:5px}.rating{color:#a36a17;font-size:12px;margin:6px 0}.pactions{display:flex;gap:6px;margin-top:9px}.pactions button{flex:1;border:0;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:700;background:var(--pink);color:var(--deep)}.pactions button:last-child{background:var(--rose);color:white}
+.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:white;border-top:1px solid #eee;padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #4b23300c}
+.bottom button{border:0;background:none;color:#6b6066;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-width:18%;padding:4px 1px}.bottom .navicon{font-size:27px;line-height:1.1}.bottom button.active{color:var(--rose);font-weight:800}.bottom button.active .navicon{transform:scale(1.08)}
+.page{display:none}.page.active{display:block}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.panel h3{margin:0 0 12px;color:var(--deep)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:white;color:var(--deep);padding:9px 14px;border-radius:22px}.pill.selected{background:var(--rose);color:white;border-color:var(--rose)}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;background:white}
+.full{width:100%;padding:13px;border:0;border-radius:25px;background:var(--rose);color:white;font-weight:700;margin-top:8px}
+.secondary{background:var(--pink);color:var(--deep)}
+.empty{text-align:center;padding:35px 12px;color:var(--muted);grid-column:1/-1}
+#detail{display:none;position:fixed;inset:0;z-index:50;background:#fffafd;overflow:auto;padding:14px 14px 100px}
+#detail .detailtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:#fffafd;padding:8px 0;z-index:2}
+#detail img{width:100%;height:330px;object-fit:cover;border-radius:18px;margin:10px 0}
+#detail h2{color:var(--deep);margin:8px 0}
+.detailbox{border:1px solid var(--line);border-radius:17px;background:white;padding:16px;margin:12px 0}
+#detail p{line-height:1.55;color:var(--muted)}
+.cartline{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}.cartline img{width:70px;height:78px;object-fit:cover;border-radius:9px}
+.cartline button{border:0;background:var(--pink);color:var(--deep);border-radius:8px;padding:7px}
+footer{text-align:center;padding:24px;color:#8a7d83;font-size:12px}
+@media(min-width:700px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.productgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.catcard img{height:170px}.hero{max-width:1000px;margin:20px auto}.section{max-width:1100px;margin:auto}.offer{max-width:1060px;margin:18px auto}.hero img{height:260px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <button class="iconbtn" onclick="showPage('categories')" aria-label="Menu">☰</button>
+  <div class="logo">VÉLORA<small>SHOP YOUR STYLE</small></div>
+  <button class="iconbtn" onclick="showPage('cart')" aria-label="Cart">🛒 <span id="cartCount">0</span></button>
+ </div>
+ <div class="searchwrap"><input id="search" class="search" placeholder="⌕  Search products or categories..." oninput="renderProducts()"></div>
+</header>
+<div class="chips" id="quickCats"></div>
+<main>
+<section id="homePage" class="page active">
+ <div class="hero">
+  <div><p>Welcome to</p><h1>VÉLORA</h1><p>Fashion · Beauty · Lifestyle<br>Discover your everyday elegance.</p><button class="primary" onclick="showPage('categories')">Shop Now →</button><p style="font-weight:bold;color:#812747;margin-top:15px">UP TO 70% OFF</p></div>
+  <img src="https://loremflickr.com/600/700/indian,woman,saree?lock=701" alt="Indian fashion">
+ </div>
+ <div class="offer">🎁 SPECIAL SHOPPING OFFERS<br>Free Delivery Offers · New Collections</div>
+ <section class="section"><div class="sectionhead"><h2>Shop By Category</h2><button class="pill" onclick="showPage('categories')">View all 140</button></div><div class="catgrid" id="homeCats"></div></section>
+ <section class="section"><div class="sectionhead"><h2>Trending Products</h2><span class="muted">Explore collection</span></div><div class="productgrid" id="productGrid"></div></section>
+</section>
+<section id="categoriesPage" class="page section">
+ <div class="sectionhead"><h2>All 140 Categories</h2><span class="muted">Shop by interest</span></div>
+ <div class="catgrid" id="allCats"></div>
+</section>
+<section id="cartPage" class="page section">
+ <div class="sectionhead"><h2>Shopping Cart</h2></div><div class="panel" id="cartContent"></div>
+</section>
+<section id="wishlistPage" class="page section">
+ <div class="sectionhead"><h2>My Wishlist</h2></div><div class="productgrid" id="wishGrid"></div>
+</section>
+<section id="ordersPage" class="page section">
+ <div class="sectionhead"><h2>My Orders</h2></div><div class="panel" id="ordersContent">No orders placed yet.</div>
+</section>
+<section id="sellerPage" class="page section">
+ <div class="sectionhead"><h2>Become a Seller</h2></div>
+ <div class="panel"><h3>Start selling on VÉLORA</h3><p class="muted">Seller registration preview. This form does not yet submit to a live seller system.</p>
+ <label>Business / Store Name</label><input class="field" id="sellerName" placeholder="Enter store name">
+ <label>Your Name</label><input class="field" id="sellerPerson" placeholder="Enter your name">
+ <label>Mobile Number</label><input class="field" id="sellerPhone" type="tel" placeholder="10-digit mobile number">
+ <label>Product Category</label><select class="field" id="sellerCat"></select>
+ <button class="full" onclick="sellerSubmit()">Submit Seller Interest</button><p id="sellerMsg" class="muted"></p></div>
+</section>
+<section id="accountPage" class="page section">
+ <div class="sectionhead"><h2>My Account</h2></div><div class="panel"><h3>Welcome to VÉLORA</h3><p class="muted">Demo account area. Real login and customer accounts need a secure backend.</p>
+ <input class="field" placeholder="Email or mobile number"><input class="field" placeholder="Password" type="password"><button class="full" onclick="alert('Demo only: secure login is not connected yet.')">Login</button><button class="full secondary" onclick="alert('Demo only: account creation needs a backend.')">Create Account</button></div>
+</section>
+</main>
+<footer>VÉLORA © 2026 · Your Style, Your Store · Demo catalogue</footer>
 <nav class="bottom">
-<button onclick="hide();scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
-<button onclick="page('Categories')"><span>▦</span>Categories</button>
-<button onclick="page('Cart')"><span>🛒</span>Cart</button>
-<button onclick="page('Wishlist')"><span>♡</span>Wishlist</button>
-<button onclick="page('Seller')"><span>🏬</span>Seller</button>
+ <button class="active" data-page="home" onclick="showPage('home')"><span class="navicon">⌂</span>Home</button>
+ <button data-page="categories" onclick="showPage('categories')"><span class="navicon">▦</span>Categories</button>
+ <button data-page="cart" onclick="showPage('cart')"><span class="navicon">🛒</span>Cart</button>
+ <button data-page="wishlist" onclick="showPage('wishlist')"><span class="navicon">♡</span>Wishlist</button>
+ <button data-page="seller" onclick="showPage('seller')"><span class="navicon">🏬</span>Seller</button>
 </nav>
+<div id="detail">
+ <div class="detailtop"><strong>Product Details</strong><button class="pill" onclick="closeDetail()">✕ Close</button></div>
+ <div id="detailContent"></div>
+</div>
 <script>
-const categoryNames = [
-'Dresses','Sarees','Kurtis & Kurtas','Lehengas','Makeup & Beauty','Fashion Jewellery','Footwear','Handbags','Skincare','Western Wear','Innerwear','Home & Lifestyle',
-'Anarkali Suits','Salwar Suits','Palazzo Suits','Sharara Sets','Gharara Sets','Co-ord Sets','Tops','T-Shirts','Shirts','Tunics','Jeans','Trousers','Leggings','Jeggings','Skirts','Shorts','Jumpsuits','Rompers','Gowns','Maxi Dresses','Midi Dresses','Mini Dresses','Bodycon Dresses','Party Wear Dresses','Casual Dresses','Formal Wear','Office Wear','Ethnic Gowns',
-'Cotton Sarees','Silk Sarees','Banarasi Sarees','Kanjivaram Sarees','Chiffon Sarees','Georgette Sarees','Linen Sarees','Printed Sarees','Embroidered Sarees','Wedding Sarees','Ready to Wear Sarees','Blouse Pieces','Blouses','Dupattas','Stoles','Shawls','Hijabs','Ethnic Jackets','Ethnic Bottomwear','Maternity Wear',
-'Bra','Panties','Lingerie Sets','Nightwear','Sleepwear','Camisoles','Shapewear','Sports Bras','Thermal Wear','Swimwear',
-'Face Wash','Face Creams','Moisturisers','Sunscreen','Serums','Face Masks','Body Care','Body Lotion','Bath & Shower','Hair Care','Shampoo','Conditioner','Hair Oils','Hair Styling','Fragrances','Perfumes','Deodorants','Personal Care Appliances','Beauty Tools','Menstrual Care','Hygiene Essentials','Beauty Gift Sets','Makeup Kits','Foundation','Concealer','Compact Powder','Lipstick','Lip Gloss','Kajal & Eyeliner','Mascara','Nail Polish','Makeup Brushes',
-'Earrings','Necklaces','Pendants','Bracelets','Bangles','Rings','Anklets','Mangalsutra','Jewellery Sets','Bridal Jewellery','Watches','Hair Accessories','Sunglasses','Belts','Wallets','Clutches','Tote Bags','Shoulder Bags','Sling Bags','Backpacks','Travel Bags','Heels','Flats','Sandals','Slippers','Sneakers','Sports Shoes','Ethnic Footwear','Boots','Hair Dryers','Straighteners','Curlers','Trimmers','Bath Accessories','Yoga Wear','Activewear','Gym Wear','Home Decor','Bedsheets','Cushion Covers','Towels','Kitchen Essentials','Storage Organisers','Travel Accessories','Gift Sets'
+const categories = [
+"Dresses",
+"Sarees",
+"Kurtis & Kurtas",
+"Lehengas",
+"Makeup & Beauty",
+"Fashion Jewellery",
+"Footwear",
+"Handbags",
+"Skincare",
+"Western Wear",
+"Innerwear",
+"Home & Lifestyle",
+"Anarkali Suits",
+"Salwar Suits",
+"Palazzo Suits",
+"Sharara Sets",
+"Gharara Sets",
+"Co-ord Sets",
+"Tops",
+"T-Shirts",
+"Shirts",
+"Tunics",
+"Jeans",
+"Trousers",
+"Leggings",
+"Jeggings",
+"Skirts",
+"Shorts",
+"Jumpsuits",
+"Gowns & Maxi Dresses",
+"Party Wear Dresses",
+"Casual Dresses",
+"Formal Wear",
+"Office Wear",
+"Ethnic Wear",
+"Festive Wear",
+"Wedding Wear",
+"Bridal Wear",
+"Blouses",
+"Saree Shapewear",
+"Cotton Sarees",
+"Silk Sarees",
+"Georgette Sarees",
+"Chiffon Sarees",
+"Banarasi Sarees",
+"Kanjivaram Sarees",
+"Printed Sarees",
+"Embroidered Sarees",
+"Readymade Blouses",
+"Dupattas",
+"Scarves & Stoles",
+"Jackets & Shrugs",
+"Sweaters & Cardigans",
+"Coats",
+"Activewear",
+"Sports Bras",
+"Yoga Wear",
+"Nightwear",
+"Night Suits",
+"Robes",
+"Pyjamas",
+"Lingerie Sets",
+"Bras",
+"Panties",
+"Camisoles",
+"Shapewear",
+"Swimwear",
+"Maternity Wear",
+"Plus Size Fashion",
+"Petite Fashion",
+"Flats",
+"Sandals",
+"Heels",
+"Wedges",
+"Sneakers",
+"Sports Shoes",
+"Boots",
+"Slippers",
+"Ethnic Footwear",
+"Juttis & Mojaris",
+"Clutches",
+"Sling Bags",
+"Shoulder Bags",
+"Tote Bags",
+"Backpacks",
+"Wallets",
+"Travel Bags",
+"Laptop Bags",
+"Makeup Bags",
+"Belts",
+"Hair Accessories",
+"Sunglasses",
+"Watches",
+"Earrings",
+"Necklaces",
+"Pendants",
+"Bracelets",
+"Bangles",
+"Rings",
+"Anklets",
+"Maang Tikka",
+"Nose Pins",
+"Jewellery Sets",
+"Imitation Jewellery",
+"Silver Jewellery",
+"Gold-Plated Jewellery",
+"Lipsticks",
+"Lip Gloss",
+"Foundation",
+"Concealer",
+"Compact & Powder",
+"Blush & Highlighter",
+"Eye Makeup",
+"Mascara",
+"Kajal & Eyeliner",
+"Eyeshadow",
+"Makeup Brushes",
+"Makeup Remover",
+"Face Wash",
+"Face Creams",
+"Moisturisers",
+"Sunscreen",
+"Serums",
+"Face Masks",
+"Body Care",
+"Body Lotion",
+"Bath & Shower",
+"Hair Care",
+"Shampoo",
+"Conditioner",
+"Hair Oils",
+"Hair Styling",
+"Perfumes",
+"Deodorants",
+"Personal Care Appliances",
+"Beauty Tools",
+"Menstrual Care",
+"Hygiene Essentials",
+"Beauty Gift Sets",
+"Home Décor"
 ];
-const photoPool=[
-'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700',
-'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700',
-'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700',
-'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700',
-'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700',
-'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700',
-'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700',
-'https://images.unsplash.com/photo-1583391733956-6c78276477e8?w=700'
-];
-const categories=categoryNames.map((name,i)=>({name,img:photoPool[i%photoPool.length]}));
-const items=[];
-categories.forEach((c,i)=>{
-  const base=499+(i%9)*100;
-  items.push({id:i*2+1,name:'VÉLORA '+c.name+' Collection',cat:c.name,price:base,mrp:base*2,images:[photoPool[i%photoPool.length],photoPool[(i+2)%photoPool.length]],rating:'4.3',reviews:30+i,brand:'VÉLORA',seller:'Seller details to be verified',desc:'Explore this '+c.name+' collection at VÉLORA. Product images and prices are illustrative demo listings; seller must confirm exact item, quality, stock and final price.',fabric:'As per product label',colour:'Multiple options - confirm with seller',occasion:'Everyday, Festive, Party',care:'Follow product care label'});
-  items.push({id:i*2+2,name:'Premium '+c.name+' Style',cat:c.name,price:base+200,mrp:(base+200)*2,images:[photoPool[(i+3)%photoPool.length],photoPool[(i+1)%photoPool.length]],rating:'4.2',reviews:24+i,brand:'VÉLORA Studio',seller:'Seller details to be verified',desc:'A curated '+c.name+' style from the VÉLORA demo catalogue. Confirm product specifications with the seller before purchase.',fabric:'As per product label',colour:'As shown',occasion:'Casual, Occasion',care:'Follow product care label'});
-});
-let cart=[],wish=[],active='All',current=null,imgIndex=0,selectedSize='M',selectedColour='Pink';
-try{cart=JSON.parse(localStorage.getItem('velora_cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
-try{wish=JSON.parse(localStorage.getItem('velora_wish')||'[]');if(!Array.isArray(wish))wish=[]}catch(e){wish=[]}
-function save(){try{localStorage.setItem('velora_cart',JSON.stringify(cart));localStorage.setItem('velora_wish',JSON.stringify(wish))}catch(e){}document.getElementById('count').textContent=cart.reduce((a,b)=>a+(Number(b.qty)||0),0)}
-function card(p){return `<article class="product" onclick="openProduct(${p.id})"><span class="discount">${Math.round((1-p.price/p.mrp)*100)}% OFF</span><button class="heart" onclick="event.stopPropagation();toggleWish(${p.id})">${wish.includes(p.id)?'❤️':'♡'}</button><img loading="lazy" src="${p.images[0]}" alt="${p.name}" onerror="this.src='https://placehold.co/500x600/f8d4df/92234e?text=VELORA'"><div class="info"><b>${p.name}</b><div class="price">₹${p.price.toLocaleString('en-IN')} <span class="old">₹${p.mrp.toLocaleString('en-IN')}</span></div><small>★ ${p.rating} | ${p.reviews} ratings</small><button class="add" onclick="event.stopPropagation();add(${p.id})">Add to Cart</button></div></article>`}
-function renderProducts(){const q=document.getElementById('search').value.toLowerCase();const data=items.filter(p=>(active==='All'||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('products').innerHTML=data.slice(0,80).map(card).join('')||'<p>No products found. Try another search.</p>'}
-function render(){document.getElementById('cats').innerHTML=categories.slice(0,12).map(c=>`<div class="cat" onclick="filterCat('${c.name.replace(/'/g,"\\'")}')"><img loading="lazy" src="${c.img}" alt=""><div>${c.name}</div></div>`).join('');document.getElementById('tiles').innerHTML=categories.slice(0,8).map(c=>`<div class="tile" onclick="filterCat('${c.name.replace(/'/g,"\\'")}')"><div><b>${c.name}</b><small>Explore Collection →</small></div><img loading="lazy" src="${c.img}" alt=""></div>`).join('');renderProducts()}
-function filterCat(c){active=c;document.getElementById('search').value='';hide();renderProducts();document.getElementById('trending').scrollIntoView({behavior:'smooth'})}
-function openProduct(id){current=items.find(p=>p.id===id);imgIndex=0;selectedSize='M';selectedColour='Pink';document.getElementById('panel').style.display='block';document.getElementById('panelHeading').textContent='Product Details';renderDetail();document.getElementById('panel').scrollTop=0}
-function renderDetail(){let p=current,off=Math.round((1-p.price/p.mrp)*100);document.getElementById('panelContent').innerHTML=`
-<div class="detailImages"><img class="detailMain" id="mainPhoto" src="${p.images[imgIndex]}" onerror="this.src='https://placehold.co/500x600/f8d4df/92234e?text=VELORA'"><div class="thumbRow">${p.images.map((u,i)=>`<img class="thumb ${i===imgIndex?'selected':''}" src="${u}" onclick="chooseImage(${i})">`).join('')}</div></div>
-<div class="detailCard"><h2 class="detailTitle">${p.name}</h2><span class="rating">★ ${p.rating}</span> <span class="muted">${p.reviews} ratings</span><p><span class="detailPrice">₹${p.price.toLocaleString('en-IN')}</span><span class="detailOld">₹${p.mrp.toLocaleString('en-IN')}</span><span class="saveText">${off}% off</span></p><small class="muted">Demo listing: seller must confirm actual price, stock and product details.</small></div>
-<div class="detailCard"><h3>Choose Your Options</h3><b>Select Size</b><div class="pills" style="margin:10px 0 16px">${['XS','S','M','L','XL','XXL','Free Size'].map(s=>`<button class="pill ${selectedSize===s?'selected':''}" onclick="selectOption('size','${s}')">${s}</button>`).join('')}</div><b>Select Colour</b><div class="pills" style="margin-top:10px">${['Pink','Black','Blue','Wine','Green','White','Beige'].map(s=>`<button class="pill ${selectedColour===s?'selected':''}" onclick="selectOption('colour','${s}')">${s}</button>`).join('')}</div></div>
-<div class="detailCard"><h3>Product Description</h3><p>${p.desc}</p></div><div class="detailCard"><h3>Product Specifications</h3><table class="specs"><tr><td>Brand</td><td>${p.brand}</td></tr><tr><td>Category</td><td>${p.cat}</td></tr><tr><td>Fabric / Material</td><td>${p.fabric}</td></tr><tr><td>Selected Size</td><td id="sizeValue">${selectedSize}</td></tr><tr><td>Selected Colour</td><td id="colourValue">${selectedColour}</td></tr><tr><td>Seller</td><td>${p.seller}</td></tr></table></div><div class="detailCard"><h3>Delivery & Seller Details</h3><p>Delivery availability and final stock must be confirmed by seller. Secure checkout/payment integration is not connected in this demo.</p></div>
-<div class="detailActions"><button class="light" onclick="add(${p.id})">Add to Cart</button><button class="pink" onclick="buy(${p.id})">Buy Now</button></div>`}
-function selectOption(type,v){if(type==='size')selectedSize=v;else selectedColour=v;renderDetail()}
-function chooseImage(i){imgIndex=i;document.getElementById('mainPhoto').src=current.images[i];document.querySelectorAll('.thumb').forEach((e,n)=>e.classList.toggle('selected',i===n))}
-function add(id){let p=items.find(x=>x.id===id),x=cart.find(x=>x.id===id);if(x)x.qty=(Number(x.qty)||0)+1;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();alert('Added to cart!')}
-function buy(id){add(id);page('Cart')}
-function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();renderProducts()}
-function hide(){document.getElementById('panel').style.display='none';document.querySelectorAll('.detailActions').forEach(e=>e.remove())}
-function page(name){document.getElementById('panel').style.display='block';document.getElementById('panelHeading').textContent=name;let el=document.getElementById('panelContent');document.querySelectorAll('.detailActions').forEach(e=>e.remove());
-if(name==='Cart'){el.innerHTML=cart.length?'<h2>Your Cart</h2>'+cart.map(x=>`<div class="detailCard"><b>${x.name}</b><p>₹${Number(x.price).toLocaleString('en-IN')} × ${Number(x.qty)||0} = ₹${(Number(x.price)||0)*(Number(x.qty)||0)}</p><button class="close" onclick="qty(${x.id},-1)">−</button> <button class="close" onclick="qty(${x.id},1)">+</button> <button class="close" onclick="removeItem(${x.id})">Remove</button></div>`).join('')+`<div class="detailCard"><h3>Total: ₹${cart.reduce((a,x)=>a+(Number(x.price)||0)*(Number(x.qty)||0),0).toLocaleString('en-IN')}</h3><p class="muted">Payment gateway is not connected. This demo does not take payments.</p></div>`:'<div class="empty"><h2>Your Cart is Empty</h2>Explore VÉLORA products.</div>'}
-else if(name==='Wishlist'){let a=items.filter(p=>wish.includes(p.id));el.innerHTML='<h2>Your Wishlist</h2>'+(a.length?'<div class="products">'+a.map(card).join('')+'</div>':'<div class="empty">Your wishlist is empty.</div>')}
-else if(name==='Categories')el.innerHTML='<h2>All 140 Categories</h2><div class="panelList">'+categories.map(c=>`<button onclick="filterCat('${c.name.replace(/'/g,"\\'")}')">${c.name} →</button>`).join('')+'</div>';
-else if(name==='Seller')el.innerHTML='<h2>Seller Centre</h2><div class="detailCard">Seller registration, product approval, inventory and payouts need a secure backend. This front-end demo does not process real seller accounts.</div>';
-else el.innerHTML='<h2>My Orders</h2><div class="empty">Orders will appear here after secure checkout and order management are connected.</div>';
-document.getElementById('panel').scrollTop=0}
-function qty(id,n){let x=cart.find(a=>a.id===id);if(x){x.qty=(Number(x.qty)||0)+n;if(x.qty<1)cart=cart.filter(a=>a.id!==id)}save();page('Cart')}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);save();page('Cart')}
-save();render();
-</script></body></html>
+// Ensure exactly 140 entries while preserving the requested 140-category catalogue.
+
+const categoryKeywords = {
+"Dresses":"women dress fashion","Sarees":"indian saree","Kurtis & Kurtas":"kurti indian fashion","Lehengas":"lehenga indian wedding",
+"Makeup & Beauty":"makeup cosmetics beauty","Fashion Jewellery":"fashion jewellery necklace","Footwear":"women shoes footwear","Handbags":"women handbag",
+"Skincare":"skincare cosmetics","Western Wear":"women western fashion","Innerwear":"women lingerie clothing","Home & Lifestyle":"home lifestyle decor",
+"Blouses":"indian blouse fashion","Dupattas":"indian dupatta","Flats":"women flats shoes","Sandals":"women sandals footwear","Heels":"women high heels",
+"Perfumes":"perfume bottle","Hair Care":"hair care products","Home Décor":"home decor"
+};
+const imageFor=(name,i)=>`https://loremflickr.com/560/640/${encodeURIComponent(categoryKeywords[name]||name.toLowerCase().replaceAll('&','').replaceAll(' ',' ,'))}?lock=${i+31}`;
+const products = categories.map((cat,i)=>({id:i+1,name:`${cat} Collection – VÉLORA Pick`,cat,price:399+(i*137)%2600,old:699+(i*173)%3400,img:imageFor(cat,i),rating:"4.4",desc:`Explore our ${cat} collection. This is a sample catalogue listing; seller must confirm the actual product, price, size, colour and availability.`}));
+let cart=JSON.parse(localStorage.getItem('veloraCart')||'[]'), wishlist=JSON.parse(localStorage.getItem('veloraWish')||'[]'), orders=JSON.parse(localStorage.getItem('veloraOrders')||'[]');
+let currentProduct=null, chosenSize="M", chosenColor="Pink";
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function save(){localStorage.setItem('veloraCart',JSON.stringify(cart));localStorage.setItem('veloraWish',JSON.stringify(wishlist));localStorage.setItem('veloraOrders',JSON.stringify(orders));}
+function updateCounts(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);}
+function categoryCard(cat,i){return `<article class="catcard"><img loading="lazy" src="${imageFor(cat,i)}" alt="${cat}" onerror="this.src='https://placehold.co/560x640/f8dce6/812747?text='+encodeURIComponent('${cat}')"><div class="catmeta"><strong>${cat}</strong><button onclick="openCategory(${i})">Explore collection →</button></div></article>`}
+function buildCategories(){
+ document.getElementById('homeCats').innerHTML=categories.slice(0,12).map(categoryCard).join('');
+ document.getElementById('allCats').innerHTML=categories.map(categoryCard).join('');
+ document.getElementById('quickCats').innerHTML=categories.slice(0,18).map((c,i)=>`<button class="chip" onclick="openCategory(${i})">${c}</button>`).join('');
+ document.getElementById('sellerCat').innerHTML=categories.map(c=>`<option>${c}</option>`).join('');
+}
+function productCard(p){return `<article class="product"><button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?'♥':'♡'}</button><img loading="lazy" src="${p.img}" alt="${p.name}" onclick="openDetail(${p.id})" onerror="this.src='https://placehold.co/560x640/f8dce6/812747?text=V%C3%89LORA'"><div class="pinfo"><h3>${p.name}</h3><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div><div class="rating">★ ${p.rating} · Demo rating</div><div class="pactions"><button onclick="addCart(${p.id})">Add to Cart</button><button onclick="openDetail(${p.id})">View</button></div></div></article>`}
+function renderProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(p.name+' '+p.cat).toLowerCase().includes(q));
+ document.getElementById('productGrid').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">No matching products found.</div>';
+}
+function openCategory(i){document.getElementById('search').value=categories[i];showPage('home');renderProducts();document.getElementById('productGrid').scrollIntoView({behavior:'smooth',block:'start'});}
+function showPage(page){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ const target=document.getElementById(page+'Page');if(target)target.classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='cart')renderCart();if(page==='wishlist')renderWishlist();if(page==='orders')renderOrders();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function addCart(id){let x=cart.find(a=>a.id===id);if(x)x.qty++;else cart.push({id,qty:1,size:'M',color:'Pink'});save();updateCounts();alert('Added to cart!');}
+function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();renderWishlist();}
+function renderWishlist(){const list=products.filter(p=>wishlist.includes(p.id));document.getElementById('wishGrid').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">Your wishlist is empty.</div>';}
+function openDetail(id){
+ currentProduct=products.find(p=>p.id===id);chosenSize='M';chosenColor='Pink';
+ const p=currentProduct;
+ document.getElementById('detailContent').innerHTML=`<img src="${p.img}" alt="${p.name}"><div class="detailbox"><h2>${p.name}</h2><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div><p>★ ${p.rating} · Sample rating</p><p>${p.desc}</p></div><div class="detailbox"><h3>Choose Your Options</h3><p><b>Select Size</b></p><div class="row">${['XS','S','M','L','XL','XXL','Free Size'].map(s=>`<button class="pill ${s===chosenSize?'selected':''}" onclick="chooseOption('size','${s}',this)">${s}</button>`).join('')}</div><p><b>Select Colour</b></p><div class="row">${['Pink','Black','Blue','Wine','Green','White'].map(c=>`<button class="pill ${c===chosenColor?'selected':''}" onclick="chooseOption('color','${c}',this)">${c}</button>`).join('')}</div><p class="muted">Demo options only. Actual colours, sizes and stock must be confirmed by the seller.</p></div><div class="detailbox"><h3>Product Description</h3><p>${p.desc}</p><p>Seller: VÉLORA Demo Seller · Delivery estimate: to be confirmed.</p></div><button class="full" onclick="addDetailToCart()">Add to Cart</button><button class="full secondary" onclick="buyNow()">Buy Now</button>`;
+ document.getElementById('detail').style.display='block';document.body.style.overflow='hidden';
+}
+function chooseOption(type,value,el){if(type==='size')chosenSize=value;else chosenColor=value;el.parentElement.querySelectorAll('.pill').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+function addDetailToCart(){if(!currentProduct)return;let x=cart.find(a=>a.id===currentProduct.id&&a.size===chosenSize&&a.color===chosenColor);if(x)x.qty++;else cart.push({id:currentProduct.id,qty:1,size:chosenSize,color:chosenColor});save();updateCounts();alert('Added to cart');}
+function buyNow(){addDetailToCart();closeDetail();showPage('cart');}
+function closeDetail(){document.getElementById('detail').style.display='none';document.body.style.overflow='';}
+function renderCart(){
+ const el=document.getElementById('cartContent');
+ if(!cart.length){el.innerHTML='<div class="empty">Your cart is empty. Start shopping!</div>';return;}
+ let total=0;el.innerHTML=cart.map((x,i)=>{let p=products.find(z=>z.id===x.id),sum=p.price*x.qty;total+=sum;return `<div class="cartline"><img src="${p.img}"><div><b>${p.name}</b><p class="muted">${x.size||'M'} · ${x.color||'Pink'} · ${money(p.price)}</p><button onclick="changeQty(${i},-1)">−</button> ${x.qty} <button onclick="changeQty(${i},1)">+</button></div><button onclick="removeCart(${i})">Remove</button></div>`}).join('')+`<h3 style="text-align:right">Total: ${money(total)}</h3><p class="muted">Checkout preview only. No payment gateway is connected.</p><button class="full" onclick="checkout()">Continue to Checkout</button>`;
+}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);save();updateCounts();renderCart();}
+function removeCart(i){cart.splice(i,1);save();updateCounts();renderCart();}
+function checkout(){if(!cart.length)return;const name=prompt('Enter your name for demo order');if(!name)return;const phone=prompt('Enter mobile number');if(!phone)return;const address=prompt('Enter delivery address');if(!address)return;orders.unshift({name,phone,address,items:cart,total:cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0),date:new Date().toLocaleString()});cart=[];save();updateCounts();alert('Demo order saved on this device. Online payment/order processing is not connected.');showPage('orders');}
+function renderOrders(){const el=document.getElementById('ordersContent');el.innerHTML=orders.length?orders.map(o=>`<div class="panel"><b>Order · ${o.date}</b><p>${o.name} · ${o.phone}</p><p>${o.address}</p><b>Total: ${money(o.total)}</b><p class="muted">Demo order — not sent to a seller.</p></div>`).join(''):'No orders placed yet.';}
+function sellerSubmit(){const n=document.getElementById('sellerName').value.trim(),p=document.getElementById('sellerPerson').value.trim(),ph=document.getElementById('sellerPhone').value.trim();if(!n||!p||ph.length<10){alert('Please enter store name, your name and valid mobile number.');return;}document.getElementById('sellerMsg').textContent='Thank you. Your demo seller interest is recorded on this screen only; live seller onboarding is not connected.';}
+buildCategories();renderProducts();updateCounts();
+</script>
+</body>
+</html>
