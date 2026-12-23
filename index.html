@@ -60,4 +60,4 @@ else el.innerHTML='<h2>My Orders</h2><div class="empty">Orders will appear here 
 function qty(id,n){let x=cart.find(a=>a.id===id);if(x){x.qty+=n;if(x.qty<1)cart=cart.filter(a=>a.id!==id)}save();page('Cart')}
 function removeItem(id){cart=cart.filter(x=>x.id!==id);save();page('Cart')}
 save();render();
-</script></body></html>
+</script></body></html> 
