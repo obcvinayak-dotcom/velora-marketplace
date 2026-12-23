@@ -69,7 +69,26 @@ const groupPools={
   "Kids & Maternity":["photo-1519238263530-99bdd11df2ea","photo-1503919005314-30d93d07d823"]
 };
 const urlForPhoto=(v)=>v.startsWith("https://")?v:`https://images.unsplash.com/${v}?auto=format&fit=crop&w=900&q=85`;
-const catImage=(c,i=0)=>{const pool=groupPools[c.group]||groupPools["Western Wear"];const idx=groups[c.group].indexOf(c.name);return urlForPhoto(pool[Math.max(0,idx)%pool.length]);};
+// Give every category its own keyword-based image request and a stable unique lock.
+// The lock prevents the same stock photo being reused across category cards.
+const categoryPhotoTerms=(c)=>{
+  const n=c.name.toLowerCase();
+  if(c.group==="Ethnic Wear") return `indian,woman,${n.includes("saree")||n.includes("sari")?"saree":n.includes("blouse")?"indian,blouse":n.includes("lehenga")?"lehenga,choli":n.includes("dupatta")?"dupatta":n.includes("kurti")?"kurti":n.includes("anarkali")?"anarkali,dress":"salwar,suit"}`;
+  if(c.group==="Western Wear") return `women,fashion,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")}`;
+  if(c.group==="Footwear") return `women,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")},shoes`;
+  if(c.group==="Bags & Accessories") return `fashion,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")},accessory`;
+  if(c.group==="Jewellery") return `jewellery,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")},gold`;
+  if(c.group==="Beauty & Personal Care") return `beauty,cosmetics,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")}`;
+  if(c.group==="Home & Lifestyle") return `home,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")},interior`;
+  if(c.group==="Innerwear & Sleepwear") return `women,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")},fashion`;
+  if(c.group==="Fitness & Wellness") return `women,fitness,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")}`;
+  return `mother,baby,${n.replace(/&/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,",")}`;
+};
+const catImage=(c,i=0)=>{
+  const globalIndex=allCats.findIndex(x=>x.group===c.group&&x.name===c.name);
+  const lock=(globalIndex>=0?globalIndex:i)+731;
+  return `https://loremflickr.com/900/1100/${categoryPhotoTerms(c)}?lock=${lock}`;
+};
 const img=(i)=>urlForPhoto(photoIds[i%photoIds.length]);
 const products=allCats.map((c,i)=>({id:i+1,name:titles[i%titles.length]+" "+c.name,category:c.name,group:c.group,price:499+(i*137)%4500,old:799+(i*173)%5200,image:catImage(c,i)}));
 let cart=JSON.parse(localStorage.getItem("veloraCart")||"[]"),wish=JSON.parse(localStorage.getItem("veloraWish")||"[]"),active=null,size="M",color="Rose Pink",view="home";
