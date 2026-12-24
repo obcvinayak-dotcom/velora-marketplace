@@ -73,4 +73,4 @@ function qty(i,n){let x=cart.find(x=>x.id===i);if(x){x.qty+=n;if(x.qty<1)cart=ca
 function removeCart(i){cart=cart.filter(x=>x.id!==i);save();render()}
 function checkout(){toast('Checkout preview: connect payment gateway and order backend before accepting real payments.');}
 counts();render();
-</script></body></html>
+</script></body></html> 
