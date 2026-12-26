@@ -24,23 +24,75 @@ header{height:72px;background:var(--paper);border-bottom:1px solid var(--line);d
 .promo{background:#e9e1db;padding:35px 6%;display:flex;justify-content:space-between;align-items:center}.promo h2{font:32px 'Playfair Display',serif;margin:7px 0}.footer{background:#211d1a;color:white;padding:42px 6%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.footer p{font-size:12px;color:#d4cbc4;line-height:2}
 .bottom{display:none}.overlay,.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:flex;justify-content:flex-end}.drawer{background:var(--paper);height:100%;width:min(420px,100%);padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.close{border:0;background:none;font-size:25px}.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-row img{width:65px;height:82px;object-fit:cover}.modal.show{display:flex;align-items:center;justify-content:center;padding:15px}.modal-box{background:var(--paper);padding:23px;width:min(440px,100%);max-height:90vh;overflow:auto}.modal-box input{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line)}
 @media(max-width:750px){header{height:64px;padding:0 4%}.logo{font-size:23px}.hero{grid-template-columns:1fr}.hero-image{min-height:330px;grid-row:1}.hero-copy{padding:35px 7%}.hero h1{font-size:49px}.benefits{grid-template-columns:repeat(2,1fr);padding:20px 4%;gap:18px}.section{margin:42px auto;padding:0 4%}.section h2{font-size:29px}.categories{grid-template-columns:repeat(2,1fr);gap:18px 12px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.promo{display:block;padding:28px 6%}.footer{grid-template-columns:1fr 1fr}.footer>div:first-child{grid-column:1/-1}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);justify-content:space-around;padding:9px 2% calc(9px + env(safe-area-inset-bottom))}.bottom a{text-decoration:none;color:var(--ink);font-size:9px;text-align:center}.bottom b{display:block;font-size:18px;margin-bottom:3px}body{padding-bottom:58px}.toolbar input{min-width:100%}}
+
+/* VÉLORA editorial features */
+.editorial-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.story-card,.look-card{position:relative;min-height:300px;overflow:hidden;background:#eaded8}
+.story-card img,.look-card img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.story-copy,.look-copy{position:absolute;left:22px;bottom:22px;color:#fff;text-shadow:0 1px 8px #0008}
+.story-copy h3,.look-copy h3{font:30px 'Playfair Display',serif;margin:7px 0}
+.story-copy .eyebrow,.look-copy .eyebrow{color:#fff}
+.offer-strip{background:#211d1a;color:#fff;padding:28px 7%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.offer-strip h2{font:30px 'Playfair Display',serif;margin:5px 0}
+.offer-strip p{font-size:12px;color:#e8dcd5}
+.offer-strip .primary{background:#bd8d91;color:#211d1a}
+.reward-panel{background:linear-gradient(115deg,#f2dfe0,#fffaf5);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid #ead4d1}
+.reward-panel h3{font:28px 'Playfair Display',serif;margin:5px 0}
+.reward-points{font:34px 'Playfair Display',serif;color:#9b6e70}
+.feature-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.soft-btn{border:1px solid var(--rose);background:transparent;color:#805b5d;padding:11px 15px;font-size:10px;letter-spacing:1px}
+.modal-box select{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);background:white}
+.assistant-result{background:#f7eceb;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
+@media(max-width:750px){.editorial-grid{grid-template-columns:1fr}.story-card,.look-card,.story-card img,.look-card img{min-height:270px}.offer-strip{display:block}.reward-panel{display:block}.reward-points{margin-top:12px}}
+
 </style>
 </head>
 <body>
 <div class="announcement">A LITTLE LUXURY, EVERY DAY · WELCOME TO VÉLORA</div>
 <header><button class="icon" onclick="document.getElementById('categories').scrollIntoView()">☰</button><div class="logo">VÉLORA<small>YOUR STYLE · YOUR WORLD</small></div><div class="header-actions"><button class="icon" onclick="openAccount()">♙</button><button class="icon" onclick="openCart()">♧<span class="count" id="cartCount">0</span></button></div></header>
 <main>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">THE NEW SEASON · 2026</span><h1>Timeless<br>Elegance.</h1><p>Discover thoughtfully chosen fashion for every version of you. Find the pieces that make every day feel special.</p><button class="primary" onclick="document.getElementById('collection').scrollIntoView()">SHOP NOW →</button></div><div class="hero-image" role="img" aria-label="Fashion campaign"></div></section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">THE NEW SEASON · 2026</span><h1>Timeless<br>Elegance.</h1><p>Discover thoughtfully chosen fashion for every version of you. Find the pieces that make every day feel special.</p><button class="primary" onclick="document.getElementById('collection').scrollIntoView()">SHOP NOW →</button><button class="soft-btn" onclick="openStyleAssistant()">FIND YOUR STYLE ♡</button></div><div class="hero-image" role="img" aria-label="Fashion campaign"></div></section>
 <section class="benefits"><div><b>◇</b><span>PREMIUM QUALITY</span></div><div><b>✧</b><span>CURATED STYLE</span></div><div><b>♙</b><span>SECURE SHOPPING</span></div><div><b>♡</b><span>MADE FOR YOU</span></div></section>
 <section class="section" id="categories"><div class="section-head"><div><span class="eyebrow">EXPLORE VÉLORA</span><h2>Shop by Category</h2><p class="subtle">A world of style, thoughtfully brought together.</p></div><button class="linkbtn" onclick="document.getElementById('allCategories').classList.toggle('show')">VIEW ALL →</button></div><div class="categories" id="categoryGrid"></div><div class="all-categories" id="allCategories"></div></section>
 <section class="section" id="collection"><div class="section-head"><div><span class="eyebrow">THE VÉLORA EDIT</span><h2>Find your forever style.</h2><p class="subtle">Explore pieces worth keeping.</p></div></div><div class="toolbar"><input id="search" placeholder="Search dresses, sarees, shoes..." oninput="renderProducts()"><select id="filter" onchange="renderProducts()"><option value="">All categories</option></select><select id="sort" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="products" id="products"></div></section>
 <section class="section"><div class="promo"><div><span class="eyebrow">A LITTLE LUXURY, EVERY DAY</span><h2>Made to be remembered.</h2><p class="subtle">Discover new arrivals and signature favourites.</p></div><button class="primary" onclick="document.getElementById('collection').scrollIntoView()">EXPLORE THE EDIT →</button></div></section>
 </main>
+
+<section class="section" id="stories">
+  <div class="section-head"><div><span class="eyebrow">INSPIRATION, YOUR WAY</span><h2>Stories to inspire.</h2><p class="subtle">A little inspiration for your next favourite look.</p></div><span class="subtle">THE VÉLORA JOURNAL</span></div>
+  <div class="editorial-grid">
+    <article class="story-card"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Fashion editorial"><div class="story-copy"><span class="eyebrow">THE STYLE JOURNAL</span><h3>Wear your confidence.</h3><button class="primary" onclick="document.getElementById('collection').scrollIntoView()">EXPLORE THE STORY →</button></div></article>
+    <article class="look-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Curated fashion looks"><div class="look-copy"><span class="eyebrow">STYLE NOTES</span><h3>Everyday, elevated.</h3><button class="primary" onclick="openStyleAssistant()">FIND YOUR LOOK →</button></div></article>
+  </div>
+</section>
+<section class="section" id="complete-look">
+  <div class="section-head"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Complete the Look.</h2><p class="subtle">Beautiful pieces, styled together.</p></div></div>
+  <div class="products">
+    <article class="product"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80" alt="Elegant outfit"><div class="product-info"><div class="product-name">The City Chic Edit</div><p class="subtle">Dress + heels + handbag</p><button class="add" onclick="alert('Curated look preview. Individual products can be added once the live catalogue is connected.')">DISCOVER THE LOOK</button></div></article>
+    <article class="product"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Ethnic outfit"><div class="product-info"><div class="product-name">The Ethnic Grace Edit</div><p class="subtle">Saree + jewellery + sandals</p><button class="add" onclick="alert('Curated look preview. Individual products can be added once the live catalogue is connected.')">DISCOVER THE LOOK</button></div></article>
+    <article class="product"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80" alt="Evening dress"><div class="product-info"><div class="product-name">The Evening Edit</div><p class="subtle">Statement dress + accessories</p><button class="add" onclick="alert('Curated look preview. Individual products can be added once the live catalogue is connected.')">DISCOVER THE LOOK</button></div></article>
+    <article class="product"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" alt="Casual fashion"><div class="product-info"><div class="product-name">The Weekend Edit</div><p class="subtle">Casual wear + everyday essentials</p><button class="add" onclick="alert('Curated look preview. Individual products can be added once the live catalogue is connected.')">DISCOVER THE LOOK</button></div></article>
+  </div>
+</section>
+<section class="section" id="offers">
+  <div class="offer-strip"><div><span class="eyebrow" style="color:#d9b9ad">A VÉLORA PRIVILEGE</span><h2>Something special awaits.</h2><p>Discover handpicked edits and exclusive member offers.</p></div><button class="primary" onclick="openAccount()">EXPLORE OFFERS →</button></div>
+</section>
+<section class="section" id="rewards">
+  <div class="reward-panel"><div><span class="eyebrow">THE VÉLORA CIRCLE</span><h3>Every purchase feels rewarding.</h3><p class="subtle">Join our rewards programme concept and enjoy member-only privileges when the marketplace launches.</p><button class="soft-btn" onclick="openAccount()">JOIN THE CIRCLE →</button></div><div><div class="reward-points">♡  VÉLORA</div><span class="subtle">MEMBER PRIVILEGES</span></div></div>
+</section>
+<section class="section" id="tracking">
+  <div class="section-head"><div><span class="eyebrow">YOUR ORDER, YOUR WAY</span><h2>Track your order.</h2><p class="subtle">Keep your order details close at hand.</p></div></div>
+  <div class="toolbar"><input id="trackNumber" placeholder="Enter your order ID"><button class="primary" style="margin:0" onclick="trackOrder()">TRACK ORDER →</button></div><p id="trackResult" class="subtle">Order tracking will become live after order management and shipping partners are connected.</p>
+</section>
+
 <footer class="footer"><div><div class="logo">VÉLORA</div><p>Your Style. Your World.<br>A modern fashion destination for every expression of you.</p></div><div><b>DISCOVER</b><p>Categories<br>New Arrivals<br>Collections</p></div><div><b>HELP</b><p>Contact & Support<br>Shipping & Returns<br>Privacy & Terms</p></div></footer>
 <nav class="bottom"><a href="#"><b>⌂</b>HOME</a><a href="#categories"><b>▦</b>CATEGORY</a><a href="#collection" onclick="wishlistMode=true;renderProducts()"><b>♡</b>WISHLIST</a><a href="#" onclick="openCart();return false"><b>♧</b>CART</a><a href="#" onclick="openAccount();return false"><b>♙</b>ACCOUNT</a></nav>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-head"><h2>Your Shopping Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><h3 id="total">Subtotal: ₹0</h3><button class="primary" style="width:100%" onclick="checkout()">CONTINUE TO CHECKOUT</button><p class="subtle">Preview only — online orders and payments are not connected yet.</p></div></div>
 <div class="modal" id="accountModal"><div class="modal-box"><div class="drawer-head"><h2>Welcome to VÉLORA</h2><button class="close" onclick="closeAccount()">×</button></div><input placeholder="Email or mobile number"><input placeholder="Password" type="password"><button class="primary" onclick="alert('Secure login will be connected with the backend before launch.')">CONTINUE</button><p class="subtle">Account sign-in is a preview until secure backend setup.</p></div></div>
 <div class="modal" id="checkoutModal"><div class="modal-box"><div class="drawer-head"><h2>Checkout Preview</h2><button class="close" onclick="document.getElementById('checkoutModal').classList.remove('show')">×</button></div><input placeholder="Full name"><input placeholder="Mobile number"><input placeholder="Delivery address"><button class="primary" onclick="alert('Demo only. No payment is collected. Payment gateway and order processing are not connected.')">PLACE DEMO ORDER</button><p class="subtle">This preview does not collect payments or create real orders.</p></div></div>
+
+<div class="modal" id="styleModal"><div class="modal-box"><div class="drawer-head"><h2>Your Style Assistant</h2><button class="close" onclick="closeStyleAssistant()">×</button></div><p class="subtle">Tell us the occasion and discover a VÉLORA-inspired edit.</p><label>What are you dressing for?</label><select id="styleOccasion"><option>Everyday</option><option>Office</option><option>Wedding</option><option>Party</option><option>Festive celebration</option><option>Vacation</option></select><label>Choose your style</label><select id="styleMood"><option>Elegant</option><option>Minimal</option><option>Bold</option><option>Traditional</option><option>Modern</option></select><button class="primary" onclick="suggestStyle()">FIND MY STYLE →</button><div id="styleResult" class="assistant-result" style="display:none"></div><p class="subtle">Style suggestions are a preview, not AI-personalised recommendations yet.</p></div></div>
+
 <script>
 const categories=[
 ['Ethnic & Traditional','Sarees · Kurtis · Lehengas','https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'],
@@ -83,9 +135,32 @@ function toggleWish(i){wishlist.has(i)?wishlist.delete(i):wishlist.add(i);render
 function addCart(i){cart.push(i);document.getElementById('cartCount').textContent=cart.length;openCart()}
 function openCart(){document.getElementById('cartOverlay').classList.add('show');drawCart()}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
-function drawCart(){let sum=0;document.getElementById('cartItems').innerHTML=cart.length?cart.map((i,n)=>{const p=products[i];sum+=p[2];return '<div class="cart-row"><img src="'+p[4]+'"><div><b>'+p[0]+'</b><p>₹'+p[2].toLocaleString('en-IN')+'</p></div><button onclick="cart.splice('+n+',1);document.getElementById(\\'cartCount\\').textContent=cart.length;drawCart()">×</button></div>'}).join():'<p class="subtle">Your bag is waiting for something beautiful.</p>';document.getElementById('total').textContent='Subtotal: ₹'+sum.toLocaleString('en-IN')}
+function drawCart(){let sum=0;document.getElementById('cartItems').innerHTML=cart.length?cart.map((i,n)=>{const p=products[i];sum+=p[2];return '<div class="cart-row"><img src="'+p[4]+'"><div><b>'+p[0]+'</b><p>₹'+p[2].toLocaleString('en-IN')+'</p></div><button onclick="cart.splice('+n+',1);document.getElementById(\'cartCount\').textContent=cart.length;drawCart()">×</button></div>'}).join():'<p class="subtle">Your bag is waiting for something beautiful.</p>';document.getElementById('total').textContent='Subtotal: ₹'+sum.toLocaleString('en-IN')}
 function checkout(){if(!cart.length){alert('Your bag is empty.');return}closeCart();document.getElementById('checkoutModal').classList.add('show')}
 function openAccount(){document.getElementById('accountModal').classList.add('show')}function closeAccount(){document.getElementById('accountModal').classList.remove('show')}
+
+function openStyleAssistant(){document.getElementById('styleModal').classList.add('show')}
+function closeStyleAssistant(){document.getElementById('styleModal').classList.remove('show')}
+function suggestStyle(){
+ const occasion=document.getElementById('styleOccasion').value;
+ const mood=document.getElementById('styleMood').value;
+ const ideas={
+  'Everyday':'Try a relaxed kurti or a clean-cut day dress with comfortable flats and a simple tote.',
+  'Office':'Choose a tailored kurta set or refined shirt-and-trouser pairing with understated jewellery.',
+  'Wedding':'Explore an elegant saree or embellished lehenga with statement earrings and occasion heels.',
+  'Party':'Make an entrance in a cocktail dress or a contemporary evening set with a statement bag.',
+  'Festive celebration':'Try a rich-toned ethnic suit or saree, finished with traditional jewellery.',
+  'Vacation':'Pack breathable co-ords, easy dresses, sunglasses and versatile sandals.'
+ };
+ const moodLine={'Elegant':'Keep the palette refined and add one standout accessory.','Minimal':'Choose clean silhouettes, soft neutrals and delicate details.','Bold':'Play with a confident colour, texture or statement accessory.','Traditional':'Celebrate craft, heritage details and timeless silhouettes.','Modern':'Mix contemporary shapes with one classic finishing touch.'};
+ const el=document.getElementById('styleResult');el.style.display='block';el.innerHTML='<b>Your '+mood+' '+occasion+' edit</b><br>'+ideas[occasion]+'<br>'+moodLine[mood]+'<br><button class="soft-btn" onclick="document.getElementById(\'collection\').scrollIntoView();closeStyleAssistant()">EXPLORE PRODUCTS</button>';
+}
+function trackOrder(){
+ const id=document.getElementById('trackNumber').value.trim();
+ const el=document.getElementById('trackResult');
+ el.textContent=id?'Order ID '+id+': tracking is a preview. Live status will appear once order and courier integrations are connected.':'Please enter your order ID.';
+}
+
 init();
 </script>
 </body>
