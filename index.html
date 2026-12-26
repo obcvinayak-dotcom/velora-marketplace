@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f3ef">
-<title>VÉLORA — Your Style. Your World.</title>
+<meta name="theme-color" content="#f5f0e9">
+<title>VÉLORA — Luxury Fashion Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8f3ef;--paper:#fffdfa;--ink:#211d1a;--muted:#827872;--rose:#bd8d91;--gold:#b79a6a;--line:#e9dfd8}
+:root{--bg:#f5f0e9;--paper:#fffdf9;--ink:#211713;--muted:#81736b;--rose:#a96f73;--gold:#b18a55;--line:#e6d9cb;--champagne:#d8c3a0;--wine:#542d32}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}
-.announcement{background:#211d1a;color:#fff;text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
-header{height:72px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.announcement{background:#2b1d1c;color:#f8eee5;text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
+header{height:72px;background:rgba(255,253,249,.97);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
 .logo{font:28px 'Playfair Display',serif;letter-spacing:4px;text-align:center}.logo small{display:block;font:8px 'DM Sans';letter-spacing:5px;color:var(--gold);margin-top:-2px}
 .header-actions{display:flex;gap:18px}.icon{border:0;background:none;font-size:21px;color:var(--ink);position:relative}.count{font:10px Arial;background:var(--rose);color:#fff;border-radius:20px;padding:2px 5px;position:absolute;top:-6px;right:-8px}
-.hero{max-width:1440px;margin:auto;display:grid;grid-template-columns:42% 58%;min-height:500px;background:#e9e1db}.hero-copy{padding:65px 9%;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:3px;color:#9b7b69}.hero h1{font:clamp(44px,6vw,76px)/1.05 'Playfair Display',serif;font-weight:500;margin:17px 0}.hero p{color:#655d57;line-height:1.8;font-size:14px;max-width:350px}.primary{background:#211d1a;color:#fff;border:0;padding:15px 24px;font-size:10px;letter-spacing:1.5px;width:max-content;margin-top:16px}.hero-image{min-height:500px;background:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85') center 25%/cover}
+.hero{max-width:1440px;margin:auto;display:grid;grid-template-columns:42% 58%;min-height:500px;background:#e8ddd2}.hero-copy{padding:65px 9%;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:3px;color:#9b7b69}.hero h1{font:clamp(44px,6vw,76px)/1.05 'Playfair Display',serif;font-weight:500;margin:17px 0}.hero p{color:#655d57;line-height:1.8;font-size:14px;max-width:350px}.primary{background:linear-gradient(110deg,#9d686b,#6f3f43);color:#fff;border:1px solid #c7a477;padding:15px 24px;font-size:10px;letter-spacing:1.5px;width:max-content;margin-top:16px}.hero-image{min-height:500px;background:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90') center 25%/cover}
 .benefits{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);padding:25px 6%;text-align:center;border-bottom:1px solid var(--line);gap:12px}.benefits b{display:block;font-size:18px;margin-bottom:6px}.benefits span{font-size:10px;letter-spacing:1px}
 .section{max-width:1300px;margin:58px auto;padding:0 5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section h2{font:34px 'Playfair Display',serif;font-weight:500;margin:7px 0}.subtle{font-size:12px;color:var(--muted)}.linkbtn{border:0;background:none;color:#8d6969;text-decoration:underline;font-size:11px}
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.category{border:0;background:none;text-align:left;padding:0;color:var(--ink)}.category img{width:100%;aspect-ratio:.82;object-fit:cover;background:#eee}.category strong{display:block;font:17px 'Playfair Display',serif;margin-top:9px}.category small{color:var(--muted);font-size:10px}
 .all-categories{display:none;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.all-categories.show{display:grid}.all-categories button{background:var(--paper);border:1px solid var(--line);padding:15px;text-align:left}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--line);background:var(--paper);flex:1;min-width:150px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:var(--paper);position:relative}.product img{width:100%;aspect-ratio:.78;object-fit:cover}.product-info{padding:12px}.product-name{font:16px 'Playfair Display',serif;margin:5px 0}.price{font-size:13px;font-weight:700}.old{font-weight:400;color:#999;text-decoration:line-through;margin-left:7px}.heart{position:absolute;right:9px;top:9px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px}.add{width:100%;margin-top:10px;padding:10px;border:1px solid #211d1a;background:transparent;font-size:10px;letter-spacing:1px}.add:hover{background:#211d1a;color:white}
-.promo{background:#e9e1db;padding:35px 6%;display:flex;justify-content:space-between;align-items:center}.promo h2{font:32px 'Playfair Display',serif;margin:7px 0}.footer{background:#211d1a;color:white;padding:42px 6%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.footer p{font-size:12px;color:#d4cbc4;line-height:2}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:var(--paper);position:relative}.product img{width:100%;aspect-ratio:.78;object-fit:cover}.product-info{padding:12px}.product-name{font:16px 'Playfair Display',serif;margin:5px 0}.price{font-size:13px;font-weight:700}.old{font-weight:400;color:#999;text-decoration:line-through;margin-left:7px}.heart{position:absolute;right:9px;top:9px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px}.add{width:100%;margin-top:10px;padding:10px;border:1px solid #211d1a;background:transparent;font-size:10px;letter-spacing:1px}.add:hover{background:#542d32;color:white}
+.promo{background:linear-gradient(115deg,#eadfd3,#f4e9e1);padding:35px 6%;display:flex;justify-content:space-between;align-items:center}.promo h2{font:32px 'Playfair Display',serif;margin:7px 0}.footer{background:#2b1d1c;color:#f8eee5;padding:42px 6%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.footer p{font-size:12px;color:#d4cbc4;line-height:2}
 .bottom{display:none}.overlay,.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:flex;justify-content:flex-end}.drawer{background:var(--paper);height:100%;width:min(420px,100%);padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.close{border:0;background:none;font-size:25px}.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-row img{width:65px;height:82px;object-fit:cover}.modal.show{display:flex;align-items:center;justify-content:center;padding:15px}.modal-box{background:var(--paper);padding:23px;width:min(440px,100%);max-height:90vh;overflow:auto}.modal-box input{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line)}
 @media(max-width:750px){header{height:64px;padding:0 4%}.logo{font-size:23px}.hero{grid-template-columns:1fr}.hero-image{min-height:330px;grid-row:1}.hero-copy{padding:35px 7%}.hero h1{font-size:49px}.benefits{grid-template-columns:repeat(2,1fr);padding:20px 4%;gap:18px}.section{margin:42px auto;padding:0 4%}.section h2{font-size:29px}.categories{grid-template-columns:repeat(2,1fr);gap:18px 12px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.promo{display:block;padding:28px 6%}.footer{grid-template-columns:1fr 1fr}.footer>div:first-child{grid-column:1/-1}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);justify-content:space-around;padding:9px 2% calc(9px + env(safe-area-inset-bottom))}.bottom a{text-decoration:none;color:var(--ink);font-size:9px;text-align:center}.bottom b{display:block;font-size:18px;margin-bottom:3px}body{padding-bottom:58px}.toolbar input{min-width:100%}}
 
 /* VÉLORA editorial features */
 .editorial-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
-.story-card,.look-card{position:relative;min-height:300px;overflow:hidden;background:#eaded8}
+.story-card,.look-card{position:relative;min-height:300px;overflow:hidden;background:#e7d9cf}
 .story-card img,.look-card img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
 .story-copy,.look-copy{position:absolute;left:22px;bottom:22px;color:#fff;text-shadow:0 1px 8px #0008}
 .story-copy h3,.look-copy h3{font:30px 'Playfair Display',serif;margin:7px 0}
@@ -35,15 +35,60 @@ header{height:72px;background:var(--paper);border-bottom:1px solid var(--line);d
 .offer-strip{background:#211d1a;color:#fff;padding:28px 7%;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .offer-strip h2{font:30px 'Playfair Display',serif;margin:5px 0}
 .offer-strip p{font-size:12px;color:#e8dcd5}
-.offer-strip .primary{background:#bd8d91;color:#211d1a}
-.reward-panel{background:linear-gradient(115deg,#f2dfe0,#fffaf5);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid #ead4d1}
+.offer-strip .primary{background:#c7a477;color:#2b1d1c}
+.reward-panel{background:linear-gradient(115deg,#f0e3dc,#fffdf8);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid #dfcbb9}
 .reward-panel h3{font:28px 'Playfair Display',serif;margin:5px 0}
-.reward-points{font:34px 'Playfair Display',serif;color:#9b6e70}
+.reward-points{font:34px 'Playfair Display',serif;color:#805256}
 .feature-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .soft-btn{border:1px solid var(--rose);background:transparent;color:#805b5d;padding:11px 15px;font-size:10px;letter-spacing:1px}
-.modal-box select{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);background:white}
-.assistant-result{background:#f7eceb;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
+.modal-box select{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);background:#fffdf9}
+.assistant-result{background:#f2e8df;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
 @media(max-width:750px){.editorial-grid{grid-template-columns:1fr}.story-card,.look-card,.story-card img,.look-card img{min-height:270px}.offer-strip{display:block}.reward-panel{display:block}.reward-points{margin-top:12px}}
+
+
+/* Premium VÉLORA luxury finish */
+body{background:var(--bg);letter-spacing:.01em}
+.announcement{letter-spacing:3px;padding:11px 8px;background:linear-gradient(90deg,#241817,#493033,#241817)}
+header{box-shadow:0 5px 22px rgba(48,29,25,.045);backdrop-filter:blur(12px)}
+.logo{font-size:31px;letter-spacing:5px;color:#352321}
+.logo small{color:#9a7953;letter-spacing:5px}
+.hero{background:linear-gradient(110deg,#eee3d9,#e4d4c8);position:relative}
+.hero-copy{padding-top:78px;padding-bottom:78px}
+.hero h1{color:#2b1d1c;letter-spacing:-1.8px}
+.hero p{color:#6f625b}
+.eyebrow{color:#96754f}
+.primary{border-radius:2px;box-shadow:0 7px 18px rgba(83,45,50,.12);transition:transform .2s,filter .2s}
+.primary:active,.soft-btn:active{transform:translateY(1px)}
+.soft-btn{border-color:#b18a55;color:#68494a;background:rgba(255,253,249,.45)}
+.benefits{background:#fffdf9}
+.category img,.product img{background:#eee4db}
+.category img{border:1px solid rgba(177,138,85,.18);transition:transform .35s,filter .35s}
+.category:hover img{transform:translateY(-4px);filter:saturate(.92)}
+.category strong,.product-name{color:#352321}
+.product{border:1px solid rgba(177,138,85,.18);box-shadow:0 7px 24px rgba(54,35,29,.045);transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(54,35,29,.09)}
+.heart{color:#71464a;box-shadow:0 3px 12px #0001}
+.add{border-color:#a87970;color:#68494a;letter-spacing:1.3px}
+.add:hover{background:#542d32;color:#fff}
+.promo{background:linear-gradient(115deg,#e8d9cb,#f4eae1)}
+.offer-strip{background:linear-gradient(100deg,#251918,#493033)}
+.reward-panel{box-shadow:0 8px 25px rgba(62,40,35,.045)}
+.footer{background:#2b1d1c}
+.bottom{box-shadow:0 -5px 20px rgba(40,25,22,.06)}
+.bottom a{color:#594447}
+.bottom b{color:#765052}
+.toolbar input,.toolbar select,.modal-box input,.modal-box select{border-color:#dfd1c3;border-radius:2px;background:#fffdf9}
+.modal-box,.drawer{border:1px solid #e4d3c0;box-shadow:0 15px 55px #1c100f22}
+.story-card,.look-card{border:1px solid #d9c3a9}
+.story-copy h3,.look-copy h3{font-size:34px}
+@media(max-width:750px){
+ .logo{font-size:25px;letter-spacing:4px}
+ .hero-copy{padding-top:35px;padding-bottom:38px}
+ .hero-image{min-height:355px}
+ .section{margin:38px auto}
+ .product{box-shadow:0 4px 16px rgba(54,35,29,.05)}
+ .bottom{background:rgba(255,253,249,.98)}
+}
 
 </style>
 </head>
