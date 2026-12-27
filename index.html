@@ -68,7 +68,8 @@ const products=[
 ['Classic Rose Heels','Footwear',1499,1999,'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=85','Elegance from the ground up'],
 ['Rosewood Beauty Edit','Beauty',999,1499,'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85','Your daily ritual of beauty']
 ];
-let bag=[],active='All';
+let bag=JSON.parse(localStorage.getItem('veloraBag')||'[]'),active='All';
+function saveBag(){localStorage.setItem('veloraBag',JSON.stringify(bag));document.getElementById('bagCount').textContent=bag.reduce((n,x)=>n+x.qty,0)}
 const grid=document.getElementById('categoryGrid');
 grid.innerHTML=categories.map(([n,img])=>`<button class="cat" onclick="filterCategory('${n}')"><img src="${img}" alt="${n}" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80'"><span>${n}</span></button>`).join('');
 const filters=document.getElementById('filters');
@@ -77,10 +78,18 @@ function render(){let shown=products.filter(p=>active==='All'||p[1]===active);do
 function setFilter(n,el){active=n;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
 function filterCategory(n){active=n;document.querySelectorAll('.filters button').forEach(b=>{b.classList.toggle('active',b.textContent===n)});render();document.getElementById('new').scrollIntoView({behavior:'smooth'})}
 function showToast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function addBag(n,p){bag.push({n,p});document.getElementById('bagCount').textContent=bag.length;showToast(n+' added to your bag')}
+function addBag(n,p,size='Free Size',colour='Wine'){let found=bag.find(x=>x.n===n&&x.size===size&&x.colour===colour);if(found)found.qty++;else bag.push({n,p,size,colour,qty:1});saveBag();showToast(n+' added to your bag')}
 function openSheet(title,content){document.getElementById('sheetTitle').textContent=title;document.getElementById('sheetContent').innerHTML=content;document.getElementById('overlay').classList.add('show')}
 function closeSheet(){document.getElementById('overlay').classList.remove('show')}
-function openBag(){let total=bag.reduce((s,x)=>s+x.p,0);openSheet('Your Shopping Bag',bag.length?`<div class="sheet-list">${bag.map(x=>`<div><b>${x.n}</b><small>₹${x.p.toLocaleString('en-IN')}</small></div>`).join('')}</div><p style="padding-top:18px">Subtotal: <b>₹${total.toLocaleString('en-IN')}</b></p><p style="font:12px Arial;color:#806e68">Demo cart only. Checkout and payment gateway need secure backend setup.</p>`:'<p style="padding:25px 0;color:#806e68">Your bag is waiting for something beautiful.</p>')}
+function openBag(){
+ const total=bag.reduce((s,x)=>s+x.p*x.qty,0);
+ const rows=bag.map((x,i)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)"><div><b style="color:var(--wine)">${x.n}</b><small style="display:block;color:var(--muted);margin:5px 0">${x.size} · ${x.colour} · ₹${x.p.toLocaleString('en-IN')}</small><button class="filters" style="margin:4px 0;padding:5px 10px" onclick="changeQty(${i},-1)">−</button> <b>${x.qty}</b> <button style="border:1px solid var(--line);background:#fff;padding:5px 10px" onclick="changeQty(${i},1)">＋</button> <button style="border:0;background:none;color:#8b3434;font:12px Arial;margin-left:8px" onclick="removeItem(${i})">Remove</button></div><b>₹${(x.p*x.qty).toLocaleString('en-IN')}</b></div>`).join('');
+ openSheet('Your Shopping Bag',bag.length?`${rows}<div style="padding:18px 0"><div style="display:flex;justify-content:space-between;margin:8px 0">Subtotal <b>₹${total.toLocaleString('en-IN')}</b></div><div style="display:flex;justify-content:space-between;margin:8px 0;color:var(--muted);font:13px Arial">Shipping <span>${total>=1999?'Complimentary':'Calculated at checkout'}</span></div><button class="detail-buy" onclick="openCheckout()">PROCEED TO CHECKOUT →</button></div>`:'<p style="padding:25px 0;color:#806e68">Your bag is waiting for something beautiful.</p>');
+}
+function changeQty(i,d){bag[i].qty+=d;if(bag[i].qty<=0)bag.splice(i,1);saveBag();openBag()}
+function removeItem(i){bag.splice(i,1);saveBag();openBag()}
+function openCheckout(){if(!bag.length)return;const total=bag.reduce((s,x)=>s+x.p*x.qty,0);openSheet('Secure Checkout',`<form id="checkoutForm" onsubmit="placeDemoOrder(event)"><p style="font:12px Arial;color:var(--muted)">DELIVERY ADDRESS</p><input required name="name" placeholder="Full name" style="width:100%;padding:13px;border:1px solid var(--line);margin:6px 0;background:white"><input required name="phone" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number" style="width:100%;padding:13px;border:1px solid var(--line);margin:6px 0;background:white"><textarea required name="address" placeholder="House / street / area" style="width:100%;min-height:75px;padding:13px;border:1px solid var(--line);margin:6px 0;background:white"></textarea><input required name="city" placeholder="City" style="width:100%;padding:13px;border:1px solid var(--line);margin:6px 0;background:white"><input required name="pin" inputmode="numeric" pattern="[0-9]{6}" placeholder="6-digit PIN code" style="width:100%;padding:13px;border:1px solid var(--line);margin:6px 0;background:white"><p style="font:12px Arial;color:var(--muted);margin-top:18px">PAYMENT METHOD</p><label style="display:block;padding:13px;border:1px solid var(--line);background:#fff"><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label><div style="display:flex;justify-content:space-between;padding:18px 0;font-size:18px">Order total <b>₹${total.toLocaleString('en-IN')}</b></div><button class="detail-buy" type="submit">PLACE DEMO ORDER</button><p style="font:11px Arial;color:var(--muted)">Demo only: no real order, payment, SMS or delivery booking is created until VÉLORA is connected to a secure backend and payment/shipping providers.</p></form>`)}
+function placeDemoOrder(e){e.preventDefault();const f=new FormData(e.target);const order='VL'+Date.now().toString().slice(-8);bag=[];saveBag();openSheet('Order Preview',`<div style="text-align:center;padding:25px 5px"><div style="font-size:42px;color:var(--gold)">✓</div><h2 style="margin:12px 0">Thank you, ${f.get('name')}!</h2><p>Your demo order reference is <b>${order}</b>.</p><p style="font:13px Arial;color:var(--muted)">Payment: ${f.get('payment')}<br>Delivery address: ${f.get('address')}, ${f.get('city')} – ${f.get('pin')}</p><p style="font:12px Arial;color:var(--muted)">This is a website preview only. No real order has been submitted.</p><button class="detail-buy" onclick="closeSheet()">CONTINUE SHOPPING</button></div>`)}
 function openCategories(){openSheet('Explore Categories',`<div class="sheet-list">${categories.map(c=>`<button onclick="closeSheet();filterCategory('${c[0]}')">${c[0]}<small>Explore collection →</small></button>`).join('')}</div>`)}
 
 function openProduct(i){
@@ -93,11 +102,12 @@ function openProduct(i){
  <div class="option-label">SELECT SIZE</div><div class="option-row" id="sizes">${['XS','S','M','L','XL','XXL','Free Size'].map((s,j)=>`<button class="${j===2?'selected':''}" onclick="chooseOption('sizes',this)">${s}</button>`).join('')}</div>
  <div class="option-label">SELECT COLOUR</div><div class="option-row" id="colours">${['Wine','Blush','Ivory','Black'].map((c,j)=>`<button class="${j===0?'selected':''}" onclick="chooseOption('colours',this)">${c}</button>`).join('')}</div>
  <p>Delivery estimate and seller details will appear after backend integration.</p>
- <button class="detail-buy" onclick="addBag('${p[0]}',${p[2]});closeSheet()">ADD TO BAG — ₹${p[2].toLocaleString('en-IN')}</button>
+ <button class="detail-buy" onclick="addBag('${p[0]}',${p[2]},document.querySelector('#sizes .selected')?.textContent||'Free Size',document.querySelector('#colours .selected')?.textContent||'Wine');closeSheet()">ADD TO BAG — ₹${p[2].toLocaleString('en-IN')}</button>
  </div></div>`);
 }
 function chooseOption(id,el){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.remove('selected'));el.classList.add('selected')}
 
+saveBag();
 render();
 </script>
 </body></html>
